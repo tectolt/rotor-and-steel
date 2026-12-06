@@ -6,4 +6,5 @@ out/
 *.iml
 .vscode/
 *.log
+logs/
 .DS_Store
