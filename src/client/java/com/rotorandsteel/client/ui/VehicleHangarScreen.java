@@ -86,7 +86,7 @@ public class VehicleHangarScreen extends Screen {
                 case PLANE -> def.category() == VehicleCategory.PLANE;
                 case TANK -> def.category() == VehicleCategory.TANK;
                 case TURRET -> def.category() == VehicleCategory.TURRET;
-                case CUSTOM -> !def.isBuiltIn() || def.hasCustomObj() || def.hasCustomTexture();
+                case CUSTOM -> !def.isBuiltIn();
             };
             if (matches) {
                 filteredVehicles.add(def);

@@ -39,9 +39,9 @@
     {
       "name": "Driver / Main Gunner",
       "role": "PILOT",
-      "offsetX": 0.0,
-      "offsetY": 1.95,
-      "offsetZ": 0.0,
+      "offsetX": -0.35,
+      "offsetY": 2.08,
+      "offsetZ": 0.55,
       "weaponIds": [
         "cannon_120mm",
         "heavy_mg_50cal"
@@ -55,7 +55,7 @@
       "name": "Commander MG",
       "role": "GUNNER",
       "offsetX": 0.82,
-      "offsetY": 2.55,
+      "offsetY": 2.15,
       "offsetZ": -0.45,
       "weaponIds": [
         "heavy_mg_50cal"
@@ -66,5 +66,19 @@
       "yawLimit": 0.0
     }
   ],
-  "renderScale": 1.35
+  "renderScale": 1.35,
+  "texture": "rotorandsteel:textures/vehicles/abrams_livery.png",
+  "objParts": {
+    "body": "rotorandsteel:models/vehicles/abrams_hull.obj",
+    "mainRotor": "",
+    "tailRotor": "",
+    "turret": "rotorandsteel:models/vehicles/abrams_turret.obj",
+    "barrel": "rotorandsteel:models/vehicles/abrams_barrel.obj",
+    "scale": 1.0,
+    "offsetY": 0.0,
+    "turretPivotY": 1.42,
+    "turretPivotZ": 0.12,
+    "barrelPivotY": 0.42,
+    "barrelPivotZ": 1.68
+  }
 }

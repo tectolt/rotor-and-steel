@@ -41,15 +41,69 @@ class CustomPackAndObjTest {
     }
 
     @Test
-    void parsesExampleMi24ObjMeshesWithUvsAndAutoNormals() throws Exception {
+    void parsesExampleMi24ObjMeshesWithUvsAndSmoothNormals() throws Exception {
         Path bodyPath = Path.of("examples/mi24-hind-custom-pack/assets/hind_pack/models/vehicles/mi24_hind_body.obj");
         try (BufferedReader br = Files.newBufferedReader(bodyPath)) {
             ObjMeshParser.ParsedObjMesh mesh = ObjMeshParser.parse(br);
             assertFalse(mesh.vertices().isEmpty());
-            assertTrue(mesh.hasUvs(), "Example OBJ must include vt texture coordinates");
-            assertEquals(8 * 6 * 2, mesh.triangles().size(), "8 boxes * 6 quads * 2 tris = 96 triangles");
-            assertFalse(mesh.normals().isEmpty(), "Missing vn should auto-generate face normals");
+            assertTrue(mesh.hasUvs(), "Mi-24V OBJ must include vt texture coordinates");
+            assertTrue(mesh.triangles().size() >= 1000, "Upgraded high-poly Mi-24V mesh must have >= 1000 triangles");
+            assertFalse(mesh.normals().isEmpty(), "Mi-24V mesh must have vertex normals");
+            boolean hasGlass = false, hasHull = false, hasGlow = false;
+            for (int m : mesh.triangleMaterials()) {
+                if (m == ObjMeshParser.MAT_GLASS) hasGlass = true;
+                if (m == ObjMeshParser.MAT_HULL) hasHull = true;
+                if (m == ObjMeshParser.MAT_GLOW) hasGlow = true;
+            }
+            assertTrue(hasHull && hasGlass && hasGlow, "Mi-24V Hind should include hull, canopy glass, and cockpit glow materials");
         }
+    }
+
+    @Test
+    void allBuiltInVehiclesHaveValidHighPolyObjModelsAndLiveries() throws Exception {
+        Path vehiclesDir = Path.of("src/main/resources/data/rotorandsteel/vehicles");
+        Path assetsRoot = Path.of("src/main/resources/assets");
+        int checkedVehicles = 0;
+        int totalTris = 0;
+
+        try (var stream = Files.list(vehiclesDir)) {
+            for (Path jsonPath : stream.filter(p -> p.toString().endsWith(".json")).toList()) {
+                VehicleDefinition def = VehicleDataRegistry.parseVehicle(Files.readString(jsonPath));
+                checkedVehicles++;
+
+                assertTrue(def.hasCustomTexture(), def.id() + " must reference a 512x512 livery texture");
+                String[] texSplit = def.texture().split(":", 2);
+                Path texFile = assetsRoot.resolve(texSplit[0]).resolve(texSplit[1]);
+                assertTrue(Files.exists(texFile), "Missing livery texture: " + texFile);
+
+                assertNotNull(def.objParts(), def.id() + " must define objParts");
+                assertTrue(def.objParts().hasBody(), def.id() + " must define body OBJ");
+
+                String[] parts = {
+                        def.objParts().body(),
+                        def.objParts().mainRotor(),
+                        def.objParts().tailRotor(),
+                        def.objParts().turret(),
+                        def.objParts().barrel()
+                };
+                for (String partRef : parts) {
+                    if (partRef == null || partRef.isBlank()) continue;
+                    String[] sp = partRef.split(":", 2);
+                    Path objFile = assetsRoot.resolve(sp[0]).resolve(sp[1]);
+                    assertTrue(Files.exists(objFile), "Missing OBJ file: " + objFile);
+                    try (BufferedReader br = Files.newBufferedReader(objFile)) {
+                        ObjMeshParser.ParsedObjMesh mesh = ObjMeshParser.parse(br);
+                        assertFalse(mesh.triangles().isEmpty(), "Empty OBJ mesh: " + objFile);
+                        assertTrue(mesh.hasUvs(), "OBJ missing UVs: " + objFile);
+                        assertFalse(mesh.normals().isEmpty(), "OBJ missing normals: " + objFile);
+                        assertEquals(mesh.triangles().size(), mesh.triangleMaterials().length);
+                        totalTris += mesh.triangles().size();
+                    }
+                }
+            }
+        }
+        assertEquals(6, checkedVehicles, "Expected all 6 built-in vehicles to be validated");
+        assertTrue(totalTris >= 4000, "Expected high-poly CAD meshes across built-in fleet, got " + totalTris);
     }
 
     @Test

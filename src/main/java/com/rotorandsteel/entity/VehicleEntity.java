@@ -1021,14 +1021,17 @@ public class VehicleEntity extends Entity {
         float usePitch = (seat.turretBound() && def.hasTurret()) ? 0.0f : getPitchAngle();
         float useRoll = (seat.turretBound() && def.hasTurret()) ? 0.0f : getRollAngle();
 
-        double[] offset = VehiclePhysicsEngine.localToWorldOffset(
+        // Rotate the passenger's EYE position in vehicle local space so first-person
+        // cockpit cameras remain 100% locked behind the HUD glass even during steep climbs, dives, and rolls!
+        double eyeH = passenger.getEyeHeight();
+        double[] eyeOffset = VehiclePhysicsEngine.localToWorldOffset(
                 useYaw, usePitch, useRoll,
-                seat.offsetX(), seat.offsetY(), seat.offsetZ());
+                seat.offsetX(), seat.offsetY() + eyeH, seat.offsetZ());
 
         moveFunction.accept(passenger,
-                this.getX() + offset[0],
-                this.getY() + offset[1],
-                this.getZ() + offset[2]);
+                this.getX() + eyeOffset[0],
+                this.getY() + eyeOffset[1] - eyeH,
+                this.getZ() + eyeOffset[2]);
     }
 
     @Nullable

@@ -40,8 +40,8 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.55,
-      "offsetZ": 2.25,
+      "offsetY": 1.08,
+      "offsetZ": 3.48,
       "weaponIds": [
         "gau8_avenger",
         "hydra_70",
@@ -54,5 +54,15 @@
       "yawLimit": 0.0
     }
   ],
-  "renderScale": 1.48
+  "renderScale": 1.48,
+  "texture": "rotorandsteel:textures/vehicles/a10_livery.png",
+  "objParts": {
+    "body": "rotorandsteel:models/vehicles/a10_body.obj",
+    "mainRotor": "",
+    "tailRotor": "",
+    "turret": "",
+    "barrel": "",
+    "scale": 1.0,
+    "offsetY": 0.0
+  }
 }

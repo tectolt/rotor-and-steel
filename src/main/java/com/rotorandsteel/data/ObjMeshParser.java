@@ -4,21 +4,34 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
- * Pure-Java Wavefront .obj parser supporting vertices (v), texture coordinates (vt),
- * normals (vn), negative relative indices, quads/polygons via fan triangulation,
- * and automatic flat face normal calculation when vertex normals are omitted.
+ * Pure-Java Wavefront .obj parser supporting:
+ *  - vertices (v), texture coordinates (vt with V-flip), smooth normals (vn)
+ *  - material groups via `usemtl` (hull, metal, glass, glow) for crisp opaque/translucent/emissive rendering
+ *  - negative relative indices, quads & n-gons via fan triangulation
+ *  - automatic flat normal calculation when vertex normals are omitted
  */
 public final class ObjMeshParser {
+    public static final int MAT_HULL = 0;
+    public static final int MAT_METAL = 1;
+    public static final int MAT_GLASS = 2;
+    public static final int MAT_GLOW = 3;
+
     private ObjMeshParser() {}
 
     public record ParsedObjMesh(
             List<float[]> vertices,
             List<float[]> uvs,
             List<float[]> normals,
-            List<int[][]> triangles // each triangle is 3 vertices: {vIdx, vtIdx, vnIdx}
+            List<int[][]> triangles, // 3 vertices: {vIdx, vtIdx, vnIdx}
+            int[] triangleMaterials  // per-triangle material ID (MAT_HULL / MAT_METAL / MAT_GLASS / MAT_GLOW)
     ) {
+        public ParsedObjMesh(List<float[]> vertices, List<float[]> uvs, List<float[]> normals, List<int[][]> triangles) {
+            this(vertices, uvs, normals, triangles, new int[triangles.size()]);
+        }
+
         public boolean hasUvs() {
             return !uvs.isEmpty();
         }
@@ -29,6 +42,9 @@ public final class ObjMeshParser {
         List<float[]> uvs = new ArrayList<>();
         List<float[]> normals = new ArrayList<>();
         List<int[][]> triangles = new ArrayList<>();
+        List<Integer> triMats = new ArrayList<>();
+
+        int currentMat = MAT_HULL;
 
         String line;
         while ((line = reader.readLine()) != null) {
@@ -36,6 +52,15 @@ public final class ObjMeshParser {
             if (line.isEmpty() || line.startsWith("#")) continue;
             String[] parts = line.split("\\s+");
             switch (parts[0]) {
+                case "usemtl" -> {
+                    if (parts.length >= 2) {
+                        String m = parts[1].toLowerCase(Locale.ROOT);
+                        if (m.contains("glass") || m.contains("canopy")) currentMat = MAT_GLASS;
+                        else if (m.contains("glow") || m.contains("emissive") || m.contains("light")) currentMat = MAT_GLOW;
+                        else if (m.contains("metal") || m.contains("gun") || m.contains("dark")) currentMat = MAT_METAL;
+                        else currentMat = MAT_HULL;
+                    }
+                }
                 case "v" -> {
                     if (parts.length >= 4) {
                         vertices.add(new float[]{
@@ -48,7 +73,6 @@ public final class ObjMeshParser {
                 case "vt" -> {
                     if (parts.length >= 3) {
                         float u = Float.parseFloat(parts[1]);
-                        // Flip V from OBJ bottom-left origin to Minecraft/OpenGL top-left UV origin
                         float v = 1.0f - Float.parseFloat(parts[2]);
                         uvs.add(new float[]{u, v});
                     }
@@ -75,9 +99,9 @@ public final class ObjMeshParser {
                             faceVerts[i][1] = vtIdx;
                             faceVerts[i][2] = vnIdx;
                         }
-                        // Fan triangulation for tris, quads, and convex n-gons
                         for (int i = 1; i < count - 1; i++) {
                             triangles.add(new int[][]{faceVerts[0], faceVerts[i], faceVerts[i + 1]});
+                            triMats.add(currentMat);
                         }
                     }
                 }
@@ -115,7 +139,11 @@ public final class ObjMeshParser {
             }
         }
 
-        return new ParsedObjMesh(vertices, uvs, normals, triangles);
+        int[] matArr = new int[triMats.size()];
+        for (int i = 0; i < triMats.size(); i++) {
+            matArr[i] = triMats.get(i);
+        }
+        return new ParsedObjMesh(vertices, uvs, normals, triangles, matArr);
     }
 
     private static int resolveIndex(String token, int size) {

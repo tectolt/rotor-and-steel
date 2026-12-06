@@ -40,8 +40,8 @@
       "name": "AA Operator",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.65,
-      "offsetZ": -0.3,
+      "offsetY": 1.28,
+      "offsetZ": -0.35,
       "weaponIds": [
         "vulcan_20mm",
         "stinger_sam"
@@ -52,5 +52,19 @@
       "yawLimit": 0.0
     }
   ],
-  "renderScale": 1.25
+  "renderScale": 1.25,
+  "texture": "rotorandsteel:textures/vehicles/vulcan_livery.png",
+  "objParts": {
+    "body": "rotorandsteel:models/vehicles/vulcan_base.obj",
+    "mainRotor": "",
+    "tailRotor": "",
+    "turret": "rotorandsteel:models/vehicles/vulcan_turret.obj",
+    "barrel": "rotorandsteel:models/vehicles/vulcan_barrel.obj",
+    "scale": 1.0,
+    "offsetY": 0.0,
+    "turretPivotY": 0.84,
+    "turretPivotZ": 0.0,
+    "barrelPivotY": 0.72,
+    "barrelPivotZ": 0.5
+  }
 }

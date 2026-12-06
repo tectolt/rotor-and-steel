@@ -40,8 +40,8 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.55,
-      "offsetZ": 0.85,
+      "offsetY": 1.18,
+      "offsetZ": 1.25,
       "weaponIds": [
         "hydra_70",
         "hellfire_agm114",
@@ -56,8 +56,8 @@
       "name": "Gunner",
       "role": "GUNNER",
       "offsetX": 0.0,
-      "offsetY": 1.25,
-      "offsetZ": 2.75,
+      "offsetY": 0.72,
+      "offsetZ": 3.25,
       "weaponIds": [
         "chain_gun_30mm",
         "hellfire_agm114"
@@ -68,5 +68,24 @@
       "yawLimit": 120.0
     }
   ],
-  "renderScale": 1.42
+  "renderScale": 1.42,
+  "texture": "rotorandsteel:textures/vehicles/apache_livery.png",
+  "objParts": {
+    "body": "rotorandsteel:models/vehicles/apache_body.obj",
+    "mainRotor": "rotorandsteel:models/vehicles/apache_main_rotor.obj",
+    "tailRotor": "rotorandsteel:models/vehicles/apache_tail_rotor.obj",
+    "turret": "rotorandsteel:models/vehicles/apache_turret.obj",
+    "barrel": "rotorandsteel:models/vehicles/apache_barrel.obj",
+    "scale": 1.0,
+    "offsetY": 0.0,
+    "rotorPivotY": 2.55,
+    "rotorPivotZ": 0.1,
+    "tailRotorPivotX": 0.24,
+    "tailRotorPivotY": 2.3,
+    "tailRotorPivotZ": -5.52,
+    "turretPivotY": 0.46,
+    "turretPivotZ": 2.52,
+    "barrelPivotY": -0.02,
+    "barrelPivotZ": 0.25
+  }
 }
