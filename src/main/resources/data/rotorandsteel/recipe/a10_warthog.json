@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "BGB",
+    "BFB"
+  ],
+  "key": {
+    "D": { "item": "minecraft:dispenser" },
+    "B": { "item": "minecraft:iron_block" },
+    "G": { "item": "minecraft:tinted_glass" },
+    "F": { "item": "minecraft:fire_charge" }
+  },
+  "result": {
+    "id": "rotorandsteel:a10_warthog",
+    "count": 1
+  }
+}

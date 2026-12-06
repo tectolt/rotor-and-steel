@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "BGB",
+    "B B"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "B": { "item": "minecraft:iron_block" },
+    "G": { "item": "minecraft:tinted_glass" }
+  },
+  "result": {
+    "id": "rotorandsteel:ah64_apache",
+    "count": 1
+  }
+}

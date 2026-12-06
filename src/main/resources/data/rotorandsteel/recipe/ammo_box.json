@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "GTG",
+    "III"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "G": { "item": "minecraft:gunpowder" },
+    "T": { "item": "minecraft:tnt" }
+  },
+  "result": {
+    "id": "rotorandsteel:ammo_box",
+    "count": 2
+  }
+}

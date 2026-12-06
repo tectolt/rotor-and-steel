@@ -1,0 +1,33 @@
+{
+  "itemGroup.rotorandsteel.main": "Rotor & Steel",
+
+  "item.rotorandsteel.hangar_tablet": "Tactical Hangar Tablet",
+  "item.rotorandsteel.wrench": "Mechanic's Wrench",
+  "item.rotorandsteel.fuel_can": "Aviation Fuel Can",
+  "item.rotorandsteel.ammo_box": "Tactical Ammo & Flare Crate",
+
+  "item.rotorandsteel.ah64_apache": "AH-64 Apache",
+  "item.rotorandsteel.uh60_blackhawk": "UH-60 Black Hawk",
+  "item.rotorandsteel.f16_falcon": "F-16 Fighting Falcon",
+  "item.rotorandsteel.a10_warthog": "A-10 Thunderbolt II",
+  "item.rotorandsteel.m1a2_abrams": "M1A2 Abrams MBT",
+  "item.rotorandsteel.m163_vulcan": "M163 Vulcan AA Turret",
+  "item.rotorandsteel.custom_vehicle": "Custom Vehicle Blueprint",
+
+  "entity.rotorandsteel.vehicle": "Tactical Vehicle",
+  "entity.rotorandsteel.projectile": "Vehicle Munition",
+  "entity.rotorandsteel.flare": "Countermeasure Flare",
+
+  "key.categories.rotorandsteel": "Rotor & Steel",
+  "key.rotorandsteel.fire": "Fire Weapon",
+  "key.rotorandsteel.cycle_weapon": "Switch Weapon",
+  "key.rotorandsteel.flares": "Deploy Flares / Countermeasures",
+  "key.rotorandsteel.hover_gear": "Toggle Auto-Hover / Landing Gear",
+  "key.rotorandsteel.switch_seat": "Switch Vehicle Seat",
+  "key.rotorandsteel.reload": "Reload Active Weapon",
+  "key.rotorandsteel.engine": "Toggle Engine Power",
+  "key.rotorandsteel.descend": "Descend / Throttle Down",
+  "key.rotorandsteel.hangar": "Open Tactical Hangar & Pack Browser",
+  "key.rotorandsteel.crew_console": "Open Vehicle Crew & Avionics Console",
+  "key.rotorandsteel.hud_theme": "Cycle Cockpit HUD Theme"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " ID",
+    "BBB",
+    "OCO"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "D": { "item": "minecraft:dispenser" },
+    "B": { "item": "minecraft:iron_block" },
+    "O": { "item": "minecraft:obsidian" },
+    "C": { "item": "minecraft:coal_block" }
+  },
+  "result": {
+    "id": "rotorandsteel:m1a2_abrams",
+    "count": 1
+  }
+}

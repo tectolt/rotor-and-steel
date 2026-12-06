@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "R": { "item": "minecraft:red_dye" },
+    "C": { "item": "minecraft:coal_block" }
+  },
+  "result": {
+    "id": "rotorandsteel:fuel_can",
+    "count": 1
+  }
+}
