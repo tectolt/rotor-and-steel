@@ -41,6 +41,7 @@
 | `Z` / `I` | Cycle Seat / Toggle Engine Power |
 | `V` | Open **Tactical Hangar & Pack Browser** |
 | `U` | Open **In-Vehicle Crew & Avionics Console** |
+| `N` | Open **Interactive Flight & Controls Guide** |
 | `K` | Cycle Cockpit HUD Theme |
 | `Left Shift` | Dismount vehicle |
 

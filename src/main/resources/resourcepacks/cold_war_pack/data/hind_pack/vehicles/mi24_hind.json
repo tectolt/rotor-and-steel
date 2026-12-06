@@ -18,13 +18,13 @@
   "stallSpeed": 0.0,
   "stepHeight": 0.6,
   "canHover": true,
-  "hitboxWidth": 4.2,
-  "hitboxHeight": 2.9,
+  "hitboxWidth": 5.0,
+  "hitboxHeight": 3.5,
   "maxFlares": 24,
   "flareCooldownTicks": 30,
   "radarRange": 145.0,
   "radarEnabled": true,
-  "cameraDistance": 10.8,
+  "cameraDistance": 14.0,
   "modelPreset": "apache",
   "objModel": "",
   "texture": "hind_pack:textures/vehicles/mi24_hind.png",
@@ -57,9 +57,13 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.45,
-      "offsetZ": 1.5,
-      "weaponIds": ["s8_rocket", "hellfire_agm114", "chain_gun_30mm"],
+      "offsetY": 1.85,
+      "offsetZ": 2.05,
+      "weaponIds": [
+        "s8_rocket",
+        "hellfire_agm114",
+        "chain_gun_30mm"
+      ],
       "turretBound": false,
       "minPitch": -45.0,
       "maxPitch": 35.0,
@@ -69,9 +73,12 @@
       "name": "Front Gunner",
       "role": "GUNNER",
       "offsetX": 0.0,
-      "offsetY": 1.15,
-      "offsetZ": 3.0,
-      "weaponIds": ["chain_gun_30mm", "hellfire_agm114"],
+      "offsetY": 1.45,
+      "offsetZ": 3.85,
+      "weaponIds": [
+        "chain_gun_30mm",
+        "hellfire_agm114"
+      ],
       "turretBound": true,
       "minPitch": -55.0,
       "maxPitch": 20.0,
@@ -80,9 +87,9 @@
     {
       "name": "Troop Left",
       "role": "PASSENGER",
-      "offsetX": -0.65,
-      "offsetY": 1.05,
-      "offsetZ": -0.4,
+      "offsetX": -0.85,
+      "offsetY": 1.4,
+      "offsetZ": -0.45,
       "weaponIds": [],
       "turretBound": false,
       "minPitch": -30.0,
@@ -92,14 +99,15 @@
     {
       "name": "Troop Right",
       "role": "PASSENGER",
-      "offsetX": 0.65,
-      "offsetY": 1.05,
-      "offsetZ": -0.4,
+      "offsetX": 0.85,
+      "offsetY": 1.4,
+      "offsetZ": -0.45,
       "weaponIds": [],
       "turretBound": false,
       "minPitch": -30.0,
       "maxPitch": 30.0,
       "yawLimit": 0.0
     }
-  ]
+  ],
+  "renderScale": 1.4
 }

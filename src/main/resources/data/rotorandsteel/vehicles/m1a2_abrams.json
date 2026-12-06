@@ -17,13 +17,13 @@
   "stallSpeed": 0.0,
   "stepHeight": 1.25,
   "canHover": false,
-  "hitboxWidth": 3.4,
-  "hitboxHeight": 2.3,
+  "hitboxWidth": 4.4,
+  "hitboxHeight": 2.8,
   "maxFlares": 8,
   "flareCooldownTicks": 50,
   "radarRange": 90.0,
   "radarEnabled": true,
-  "cameraDistance": 8.5,
+  "cameraDistance": 11.5,
   "modelPreset": "abrams",
   "objModel": "",
   "primaryColor": 11509114,
@@ -40,9 +40,12 @@
       "name": "Driver / Main Gunner",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.55,
+      "offsetY": 1.95,
       "offsetZ": 0.0,
-      "weaponIds": ["cannon_120mm", "heavy_mg_50cal"],
+      "weaponIds": [
+        "cannon_120mm",
+        "heavy_mg_50cal"
+      ],
       "turretBound": true,
       "minPitch": -12.0,
       "maxPitch": 28.0,
@@ -51,14 +54,17 @@
     {
       "name": "Commander MG",
       "role": "GUNNER",
-      "offsetX": 0.55,
-      "offsetY": 2.05,
-      "offsetZ": -0.35,
-      "weaponIds": ["heavy_mg_50cal"],
+      "offsetX": 0.82,
+      "offsetY": 2.55,
+      "offsetZ": -0.45,
+      "weaponIds": [
+        "heavy_mg_50cal"
+      ],
       "turretBound": true,
       "minPitch": -20.0,
       "maxPitch": 60.0,
       "yawLimit": 0.0
     }
-  ]
+  ],
+  "renderScale": 1.35
 }

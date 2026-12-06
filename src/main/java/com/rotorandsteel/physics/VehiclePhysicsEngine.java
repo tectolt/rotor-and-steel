@@ -175,27 +175,30 @@ public final class VehiclePhysicsEngine {
 
     private static void stepPlane(VehicleDefinition def, VehiclePhysicsState s,
                                   VehicleControlInput in, boolean hasPilot, boolean powered) {
-        // Throttle control: W / Space increases throttle, S / Ctrl decreases throttle
+        // Throttle control: Space or W increases throttle; Ctrl or S decreases throttle
         float throttleInput = in.collective();
         if (Math.abs(throttleInput) < 0.01f && Math.abs(in.forward()) > 0.01f) {
-            throttleInput = in.forward() * 0.75f;
+            throttleInput = in.forward();
         }
         if (hasPilot && powered) {
-            s.throttle = clamp(s.throttle + throttleInput * 0.035f, 0.0f, 1.0f);
+            s.throttle = clamp(s.throttle + throttleInput * 0.055f, 0.0f, 1.0f);
+            // Holding W or Space while stopped gives immediate minimum spool so the jet responds right away
+            if (throttleInput > 0.1f && s.throttle < 0.25f) {
+                s.throttle = 0.25f;
+            }
         } else if (!powered) {
             s.throttle = Math.max(0.0f, s.throttle - 0.03f);
         }
-        s.rotorSpeed = s.throttle; // used for engine / afterburner glow
+        s.rotorSpeed = s.throttle; // drives engine / afterburner glow
 
         double speed = s.totalSpeed();
-        double controlAuthority = clamp((float) (speed / Math.max(0.25, def.stallSpeed())), 0.15f, 1.0f);
+        double controlAuthority = clamp((float) (speed / Math.max(0.25, def.stallSpeed())), 0.20f, 1.0f);
 
         if (hasPilot) {
-            // Roll with A/D (strafe)
+            // Roll with A/D (strafe) in flight, or rudder steer on runway
             if (Math.abs(in.strafe()) > 0.01f) {
                 if (s.onGround) {
-                    // Ground rudder steering
-                    s.yaw += in.strafe() * def.turnRate() * 0.9f;
+                    s.yaw += in.strafe() * def.turnRate() * 0.95f;
                     s.roll *= 0.8f;
                 } else {
                     s.roll = clamp(s.roll + in.strafe() * def.rollRate() * (float) controlAuthority, -70.0f, 70.0f);
@@ -209,17 +212,17 @@ public final class VehiclePhysicsEngine {
                 s.yaw += (s.roll / 45.0f) * def.turnRate() * (float) controlAuthority;
             }
 
-            // Pitch follows mouse aimPitch smoothly when airborne (or takeoff pull-up)
+            // Pitch follows mouse aimPitch smoothly (on ground, allow nose-up takeoff pull when moving!)
             float targetPitch = s.onGround
-                    ? clamp(in.aimPitch(), -22.0f, 5.0f)
+                    ? (speed > 0.30 ? clamp(in.aimPitch(), -26.0f, 2.0f) : 0.0f)
                     : clamp(in.aimPitch(), -75.0f, 75.0f);
             float pitchDiff = targetPitch - s.pitch;
-            s.pitch += clamp(pitchDiff * 0.14f, -def.pitchRate(), def.pitchRate()) * (float) controlAuthority;
+            s.pitch += clamp(pitchDiff * 0.16f, -def.pitchRate(), def.pitchRate()) * (float) controlAuthority;
 
-            // Fine yaw tracking toward mouse when nearly level
+            // Fine yaw tracking toward mouse when flying level
             if (!s.onGround && Math.abs(in.strafe()) < 0.01f) {
                 float deltaYaw = wrapDegrees(in.aimYaw() - s.yaw);
-                s.yaw += clamp(deltaYaw * 0.06f, -def.turnRate() * 0.5f, def.turnRate() * 0.5f);
+                s.yaw += clamp(deltaYaw * 0.07f, -def.turnRate() * 0.55f, def.turnRate() * 0.55f);
             }
         } else {
             s.roll *= 0.94f;
@@ -228,29 +231,33 @@ public final class VehiclePhysicsEngine {
         // Stall check
         s.stalling = !s.onGround && speed < def.stallSpeed();
         if (s.stalling) {
-            // Nose drops gently during stall so airspeed recovers
             s.pitch = Math.min(45.0f, s.pitch + 1.4f);
         }
 
-        // Forward thrust along nose vector
-        double[] fwd = forwardVector(s.yaw, s.pitch);
-        if (powered) {
-            double thrust = s.throttle * def.acceleration() * 1.45;
+        // Forward thrust along nose vector (horizontal on runway until takeoff speed)
+        float thrustPitch = (s.onGround && speed < def.stallSpeed() * 0.75) ? 0.0f : s.pitch;
+        double[] fwd = forwardVector(s.yaw, thrustPitch);
+        if (powered && s.throttle > 0.01f) {
+            double thrust = s.throttle * def.acceleration() * 2.05;
             s.vx += fwd[0] * thrust;
             s.vy += fwd[1] * thrust;
             s.vz += fwd[2] * thrust;
         }
 
-        // Aerodynamic lift & velocity alignment toward nose direction
+        // Aerodynamic lift & velocity weathervane alignment toward nose direction
         double hSpeed = s.horizontalSpeed();
-        double liftRatio = Math.min(1.35, (hSpeed * hSpeed) / Math.max(0.05, def.stallSpeed() * def.stallSpeed()));
+        double liftRatio = Math.min(1.45, (hSpeed * hSpeed) / Math.max(0.05, def.stallSpeed() * def.stallSpeed()));
         double bankCos = Math.max(0.35, Math.cos(Math.toRadians(s.roll)));
         double lift = def.gravityScale() * liftRatio * bankCos;
 
-        // Pull velocity vector smoothly toward nose vector (aerodynamic weathervane stability)
+        // Smooth takeoff lift boost when fast on runway and pulling nose up
+        if (s.onGround && hSpeed > def.stallSpeed() * 0.85 && s.pitch < -3.0f) {
+            s.vy += Math.min(0.14, (-s.pitch / 20.0) * 0.12);
+        }
+
         double totalSpeed = s.totalSpeed();
         if (totalSpeed > 0.15 && !s.onGround) {
-            double align = s.stalling ? 0.04 : 0.16;
+            double align = s.stalling ? 0.04 : 0.18;
             s.vx += (fwd[0] * totalSpeed - s.vx) * align;
             s.vy += (fwd[1] * totalSpeed - s.vy) * align;
             s.vz += (fwd[2] * totalSpeed - s.vz) * align;
@@ -258,8 +265,8 @@ public final class VehiclePhysicsEngine {
 
         s.vy += lift - def.gravityScale();
 
-        // Air drag (extra drag if landing gear extended in flight)
-        double drag = s.onGround ? (s.throttle < 0.05f ? 0.90 : 0.965) : (s.landingGear ? 0.972 : 0.985);
+        // Air drag & runway braking
+        double drag = s.onGround ? (s.throttle < 0.05f ? 0.88 : 0.972) : (s.landingGear ? 0.975 : 0.986);
         s.vx *= drag;
         s.vy *= 0.97;
         s.vz *= drag;

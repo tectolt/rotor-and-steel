@@ -19,6 +19,7 @@ public final class RotorAndSteelKeyBindings {
     public static KeyMapping KEY_HANGAR;
     public static KeyMapping KEY_CREW_CONSOLE;
     public static KeyMapping KEY_HUD_THEME;
+    public static KeyMapping KEY_CONTROLS_HELP;
 
     private RotorAndSteelKeyBindings() {}
 
@@ -45,5 +46,7 @@ public final class RotorAndSteelKeyBindings {
                 "key.rotorandsteel.crew_console", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_U, CATEGORY));
         KEY_HUD_THEME = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.rotorandsteel.hud_theme", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, CATEGORY));
+        KEY_CONTROLS_HELP = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+                "key.rotorandsteel.controls_help", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, CATEGORY));
     }
 }

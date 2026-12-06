@@ -87,6 +87,30 @@ class VehiclePhysicsEngineTest {
     }
 
     @Test
+    void planeAcceleratesFromStandstillOnRunwayAndTakesOff() {
+        VehicleDefinition f16 = VehicleDataRegistry.getVehicle("f16_falcon").orElseThrow();
+        VehiclePhysicsState s = new VehiclePhysicsState();
+        s.fuel = f16.maxFuel();
+        s.engineOn = true;
+        s.onGround = true;
+        s.landingGear = true;
+
+        // Pilot holds W / Space and pulls mouse gently up (-12 deg)
+        VehicleControlInput takeoff = new VehicleControlInput(1.0f, 0.0f, 1.0f, 0.0f, 0.0f, -12.0f, false);
+        for (int t = 0; t < 35; t++) {
+            VehiclePhysicsEngine.step(f16, s, takeoff, true);
+            if (s.vy > 0.02) {
+                s.onGround = false;
+            }
+        }
+
+        assertTrue(s.throttle > 0.9f, "Jet throttle should spool up rapidly");
+        assertTrue(s.horizontalSpeed() > 0.6, "Jet must accelerate down the runway from standstill");
+        assertFalse(s.onGround, "Jet should achieve liftoff when pulling up at takeoff speed");
+        assertTrue(s.vy > 0.0, "Jet should be climbing after takeoff");
+    }
+
+    @Test
     void tankDrivesAndSlewsTurretIndependently() {
         VehicleDefinition abrams = VehicleDataRegistry.getVehicle("m1a2_abrams").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();

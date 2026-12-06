@@ -17,13 +17,13 @@
   "stallSpeed": 0.55,
   "stepHeight": 0.6,
   "canHover": false,
-  "hitboxWidth": 4.0,
-  "hitboxHeight": 2.2,
+  "hitboxWidth": 5.0,
+  "hitboxHeight": 2.9,
   "maxFlares": 24,
   "flareCooldownTicks": 25,
   "radarRange": 180.0,
   "radarEnabled": true,
-  "cameraDistance": 11.0,
+  "cameraDistance": 14.5,
   "modelPreset": "falcon",
   "objModel": "",
   "primaryColor": 7174784,
@@ -40,13 +40,18 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.05,
-      "offsetZ": 1.2,
-      "weaponIds": ["vulcan_20mm", "sidewinder_aim9", "mk82_bomb"],
+      "offsetY": 1.45,
+      "offsetZ": 2.15,
+      "weaponIds": [
+        "vulcan_20mm",
+        "sidewinder_aim9",
+        "mk82_bomb"
+      ],
       "turretBound": false,
       "minPitch": -80.0,
       "maxPitch": 80.0,
       "yawLimit": 0.0
     }
-  ]
+  ],
+  "renderScale": 1.48
 }

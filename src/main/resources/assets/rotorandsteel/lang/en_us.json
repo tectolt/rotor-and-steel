@@ -29,5 +29,6 @@
   "key.rotorandsteel.descend": "Descend / Throttle Down",
   "key.rotorandsteel.hangar": "Open Tactical Hangar & Pack Browser",
   "key.rotorandsteel.crew_console": "Open Vehicle Crew & Avionics Console",
-  "key.rotorandsteel.hud_theme": "Cycle Cockpit HUD Theme"
+  "key.rotorandsteel.hud_theme": "Cycle Cockpit HUD Theme",
+  "key.rotorandsteel.controls_help": "Open Flight & Controls Guide"
 }

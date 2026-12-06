@@ -1,10 +1,10 @@
 package com.rotorandsteel.client.render;
 
-import com.rotorandsteel.data.WeaponType;
-import com.rotorandsteel.entity.VehicleProjectileEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.rotorandsteel.data.WeaponType;
+import com.rotorandsteel.entity.VehicleProjectileEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
 public class ProjectileEntityRenderer extends EntityRenderer<VehicleProjectileEntity> {
+    private static final int FULL_BRIGHT = 0xF000F0;
 
     public ProjectileEntityRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -32,29 +33,40 @@ public class ProjectileEntityRenderer extends EntityRenderer<VehicleProjectileEn
         VertexConsumer vc = buffer.getBuffer(RenderType.entityTranslucent(VehicleEntityRenderer.WHITE_TEXTURE));
         WeaponType type = entity.getWeaponType();
         int color = entity.getTracerColor();
-        int fullBright = 0xF000F0;
 
         switch (type) {
-            case MACHINE_GUN -> VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0, 0.08f, 0.08f, 0.95f, color, 1.0f, fullBright);
+            case MACHINE_GUN -> {
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -0.65f, 0.55f, 0.035f, 0.055f, 6, color, 0.95f, FULL_BRIGHT);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -0.35f, 0.45f, 0.02f, 0.03f, 6, 0xFFFFEE, 1.0f, FULL_BRIGHT);
+            }
             case ROCKET -> {
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0, 0.16f, 0.16f, 0.95f, 0x444B52, packedLight);
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.58f, 0.12f, 0.12f, 0.30f, color, 0.9f, fullBright);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -0.55f, 0.55f, 0.09f, 0.09f, 8, 0x464E56, 1.0f, packedLight);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, 0.55f, 0.80f, 0.09f, 0.01f, 8, 0xCC4422, 1.0f, packedLight);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -1.05f, -0.55f, 0.02f, 0.10f, 8, color, 0.92f, FULL_BRIGHT);
             }
             case MISSILE -> {
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0, 0.18f, 0.18f, 1.45f, 0xE6E6E6, packedLight);
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0.78f, 0.14f, 0.14f, 0.25f, 0x222222, packedLight);
-                // Fins
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.45f, 0.55f, 0.04f, 0.28f, 0x333840, packedLight);
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.45f, 0.04f, 0.55f, 0.28f, 0x333840, packedLight);
-                // Exhaust plume
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.88f, 0.15f, 0.15f, 0.38f, 0xFF8822, 0.95f, fullBright);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -0.75f, 0.75f, 0.095f, 0.095f, 10, 0xEEEEEE, 1.0f, packedLight);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, 0.75f, 1.05f, 0.095f, 0.015f, 10, 0x22262A, 1.0f, packedLight);
+                // Tail & forward guidance fins
+                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.52f, 0.56f, 0.03f, 0.28f, 0x333840, packedLight);
+                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.52f, 0.03f, 0.56f, 0.28f, 0x333840, packedLight);
+                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0.42f, 0.36f, 0.025f, 0.16f, 0x444A52, packedLight);
+                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0.42f, 0.025f, 0.36f, 0.16f, 0x444A52, packedLight);
+                // Bright exhaust plume cone
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -1.45f, -0.75f, 0.02f, 0.12f, 8, 0xFF8822, 0.92f, FULL_BRIGHT);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -1.10f, -0.75f, 0.02f, 0.07f, 8, 0xFFEE99, 1.0f, FULL_BRIGHT);
             }
             case BOMB -> {
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0, 0.32f, 0.32f, 1.15f, 0x3A4535, packedLight);
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.55f, 0.48f, 0.48f, 0.28f, 0x262E24, packedLight);
+                // Sculpted Mk-82 teardrop bomb body + cruciform tail stabilizer
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -0.45f, 0.35f, 0.16f, 0.18f, 10, 0x3A4735, 1.0f, packedLight);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, 0.35f, 0.75f, 0.18f, 0.04f, 10, 0x2E382A, 1.0f, packedLight);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -0.78f, -0.45f, 0.08f, 0.16f, 10, 0x2A3227, 1.0f, packedLight);
+                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.68f, 0.52f, 0.04f, 0.30f, 0x262E24, packedLight);
+                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, -0.68f, 0.04f, 0.52f, 0.30f, 0x262E24, packedLight);
             }
             case CANNON -> {
-                VehicleMeshHelper.drawCenteredBox(ps, vc, 0, 0, 0, 0.20f, 0.20f, 0.85f, color, 1.0f, fullBright);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, -0.55f, 0.55f, 0.08f, 0.11f, 8, color, 1.0f, FULL_BRIGHT);
+                VehicleMeshHelper.drawCylinderZ(ps, vc, 0, 0, 0.55f, 0.78f, 0.11f, 0.02f, 8, 0xFFEEAA, 1.0f, FULL_BRIGHT);
             }
         }
 

@@ -42,6 +42,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -96,6 +97,14 @@ public class VehicleEntity extends Entity {
             SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<String> DATA_WEAPON_HUD =
             SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Boolean> DATA_DESTROYED =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> DATA_WRECK_TICKS =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_MUZZLE_FLASH =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> DATA_BARREL_RECOIL =
+            SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
 
     // Client interpolation angles
     public float prevPitchAngle;
@@ -104,6 +113,7 @@ public class VehicleEntity extends Entity {
     public float prevTurretPitch;
     public float rotorAngle;
     public float prevRotorAngle;
+    public float prevBarrelRecoil;
 
     // Server simulation state
     private final VehiclePhysicsState physicsState = new VehiclePhysicsState();
@@ -117,6 +127,7 @@ public class VehicleEntity extends Entity {
     private int lockTicks = 0;
     private boolean initializedFromDef = false;
     private int soundTickCounter = 0;
+    private boolean wreckDetonatedOnGround = false;
 
     // Smooth remote client position interpolation
     private int lerpSteps;
@@ -159,6 +170,10 @@ public class VehicleEntity extends Entity {
         builder.define(DATA_LOCK_PROGRESS, 0.0f);
         builder.define(DATA_SEAT_MAP, "");
         builder.define(DATA_WEAPON_HUD, "");
+        builder.define(DATA_DESTROYED, false);
+        builder.define(DATA_WRECK_TICKS, 0);
+        builder.define(DATA_MUZZLE_FLASH, 0);
+        builder.define(DATA_BARREL_RECOIL, 0.0f);
     }
 
     public String getVehicleId() {
@@ -227,6 +242,10 @@ public class VehicleEntity extends Entity {
     public float getLockProgress() { return this.entityData.get(DATA_LOCK_PROGRESS); }
     public String getWeaponHudSerialized() { return this.entityData.get(DATA_WEAPON_HUD); }
     public String getSeatMapSerialized() { return this.entityData.get(DATA_SEAT_MAP); }
+    public boolean isDestroyed() { return this.entityData.get(DATA_DESTROYED); }
+    public int getWreckTicks() { return this.entityData.get(DATA_WRECK_TICKS); }
+    public int getMuzzleFlashTicks() { return this.entityData.get(DATA_MUZZLE_FLASH); }
+    public float getBarrelRecoil() { return this.entityData.get(DATA_BARREL_RECOIL); }
 
     @Nullable
     public Entity getPassengerInSeatClient(int seatIdx) {
@@ -421,7 +440,8 @@ public class VehicleEntity extends Entity {
         this.prevTurretYaw = getTurretYaw();
         this.prevTurretPitch = getTurretPitch();
         this.prevRotorAngle = this.rotorAngle;
-        this.rotorAngle = (this.rotorAngle + getRotorSpeed() * 38.0f) % 360.0f;
+        this.prevBarrelRecoil = getBarrelRecoil();
+        this.rotorAngle = (this.rotorAngle + (isDestroyed() ? 2.5f : getRotorSpeed() * 38.0f)) % 360.0f;
 
         if (this.level().isClientSide()) {
             tickClient();
@@ -442,48 +462,128 @@ public class VehicleEntity extends Entity {
             this.setPos(x, y, z);
         }
 
-        // Damage smoke / fire effects
         VehicleDefinition def = getDefinition();
-        float hpRatio = getVehicleHealth() / def.maxHealth();
-        if (hpRatio < 0.5f && this.random.nextFloat() < 0.45f) {
-            this.level().addParticle(ParticleTypes.LARGE_SMOKE,
-                    this.getX() + (this.random.nextDouble() - 0.5) * 1.2,
-                    this.getY() + def.hitboxHeight() * 0.7,
-                    this.getZ() + (this.random.nextDouble() - 0.5) * 1.2,
-                    0.0, 0.06, 0.0);
-        }
-        if (hpRatio < 0.25f && this.random.nextFloat() < 0.5f) {
-            this.level().addParticle(ParticleTypes.FLAME,
-                    this.getX() + (this.random.nextDouble() - 0.5) * 0.8,
-                    this.getY() + def.hitboxHeight() * 0.6,
-                    this.getZ() + (this.random.nextDouble() - 0.5) * 0.8,
-                    0.0, 0.04, 0.0);
+        double spread = Math.max(0.9, def.hitboxWidth() * 0.35);
+
+        // Burning Wreckage / Crashing Fireball Visuals
+        if (isDestroyed()) {
+            for (int i = 0; i < 4; i++) {
+                this.level().addParticle(ParticleTypes.FLAME,
+                        getX() + (random.nextDouble() - 0.5) * spread,
+                        getY() + 0.5 + random.nextDouble() * def.hitboxHeight() * 0.6,
+                        getZ() + (random.nextDouble() - 0.5) * spread,
+                        (random.nextDouble() - 0.5) * 0.08,
+                        0.08 + random.nextDouble() * 0.08,
+                        (random.nextDouble() - 0.5) * 0.08);
+            }
+            this.level().addParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE,
+                    getX() + (random.nextDouble() - 0.5) * spread * 0.7,
+                    getY() + def.hitboxHeight() * 0.65,
+                    getZ() + (random.nextDouble() - 0.5) * spread * 0.7,
+                    (random.nextDouble() - 0.5) * 0.02, 0.14, (random.nextDouble() - 0.5) * 0.02);
+            if (random.nextFloat() < 0.45f) {
+                this.level().addParticle(ParticleTypes.LAVA,
+                        getX() + (random.nextDouble() - 0.5) * spread,
+                        getY() + 0.8,
+                        getZ() + (random.nextDouble() - 0.5) * spread,
+                        (random.nextDouble() - 0.5) * 0.25, 0.2, (random.nextDouble() - 0.5) * 0.25);
+            }
+            return;
         }
 
-        // Jet afterburner & rotor downwash particles
-        if (def.category() == VehicleCategory.PLANE && isEngineOn() && getThrottle() > 0.3f && getFuel() > 0) {
-            double[] rear = VehiclePhysicsEngine.localToWorldOffset(getYRot(), getPitchAngle(), getRollAngle(), 0, 0.9, -4.2);
+        // Progressive Multi-Stage Hull Damage Visuals
+        float hpRatio = getVehicleHealth() / Math.max(1.0f, def.maxHealth());
+        if (hpRatio < 0.65f && this.random.nextFloat() < 0.35f) {
+            this.level().addParticle(ParticleTypes.SMOKE,
+                    getX() + (random.nextDouble() - 0.5) * spread,
+                    getY() + def.hitboxHeight() * 0.72,
+                    getZ() + (random.nextDouble() - 0.5) * spread,
+                    0.0, 0.05, 0.0);
+        }
+        if (hpRatio < 0.40f && this.random.nextFloat() < 0.60f) {
+            this.level().addParticle(ParticleTypes.LARGE_SMOKE,
+                    getX() + (random.nextDouble() - 0.5) * spread,
+                    getY() + def.hitboxHeight() * 0.75,
+                    getZ() + (random.nextDouble() - 0.5) * spread,
+                    0.0, 0.08, 0.0);
+            if (this.random.nextFloat() < 0.35f) {
+                this.level().addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                        getX() + (random.nextDouble() - 0.5) * spread * 0.6,
+                        getY() + def.hitboxHeight() * 0.7,
+                        getZ() + (random.nextDouble() - 0.5) * spread * 0.6,
+                        0.0, 0.09, 0.0);
+            }
+        }
+        if (hpRatio < 0.20f) {
+            for (int k = 0; k < 2; k++) {
+                this.level().addParticle(ParticleTypes.FLAME,
+                        getX() + (random.nextDouble() - 0.5) * spread * 0.7,
+                        getY() + def.hitboxHeight() * 0.62,
+                        getZ() + (random.nextDouble() - 0.5) * spread * 0.7,
+                        0.0, 0.05, 0.0);
+            }
+            if (this.random.nextFloat() < 0.25f) {
+                this.level().addParticle(ParticleTypes.LAVA,
+                        getX(), getY() + def.hitboxHeight() * 0.6, getZ(),
+                        (random.nextDouble() - 0.5) * 0.15, 0.12, (random.nextDouble() - 0.5) * 0.15);
+            }
+        }
+
+        // Jet afterburner, wingtip contrails, rotor downwash & tank exhaust particles
+        float scale = def.renderScale();
+        if (def.category() == VehicleCategory.PLANE && isEngineOn() && getThrottle() > 0.20f && getFuel() > 0) {
+            double[] rear = VehiclePhysicsEngine.localToWorldOffset(getYRot(), getPitchAngle(), getRollAngle(), 0, 1.06 * scale, -4.1 * scale);
             this.level().addParticle(ParticleTypes.FLAME,
                     getX() + rear[0], getY() + rear[1], getZ() + rear[2],
                     0, 0, 0);
-            if (getThrottle() > 0.7f) {
+            if (getThrottle() > 0.65f) {
                 this.level().addParticle(ParticleTypes.SMOKE,
                         getX() + rear[0], getY() + rear[1], getZ() + rear[2],
-                        0, 0.02, 0);
+                        0, 0.015, 0);
+            }
+            // High-speed wingtip condensation trails
+            if (!this.onGround() && this.getDeltaMovement().length() > 0.85) {
+                for (int side : new int[]{-1, 1}) {
+                    double[] tip = VehiclePhysicsEngine.localToWorldOffset(getYRot(), getPitchAngle(), getRollAngle(),
+                            side * 4.25 * scale, 1.0 * scale, -1.0 * scale);
+                    this.level().addParticle(ParticleTypes.CLOUD,
+                            getX() + tip[0], getY() + tip[1], getZ() + tip[2],
+                            0, 0, 0);
+                }
             }
         } else if (def.category() == VehicleCategory.HELICOPTER && getRotorSpeed() > 0.5f && this.onGround()) {
-            double angle = this.random.nextDouble() * Math.PI * 2.0;
-            double r = 1.5 + this.random.nextDouble() * 2.5;
-            this.level().addParticle(ParticleTypes.CLOUD,
-                    getX() + Math.cos(angle) * r,
-                    getY() + 0.15,
-                    getZ() + Math.sin(angle) * r,
-                    Math.cos(angle) * 0.12, 0.02, Math.sin(angle) * 0.12);
+            for (int k = 0; k < 2; k++) {
+                double angle = this.random.nextDouble() * Math.PI * 2.0;
+                double r = (1.8 + this.random.nextDouble() * 3.2) * scale;
+                this.level().addParticle(ParticleTypes.CLOUD,
+                        getX() + Math.cos(angle) * r,
+                        getY() + 0.15,
+                        getZ() + Math.sin(angle) * r,
+                        Math.cos(angle) * 0.14, 0.02, Math.sin(angle) * 0.14);
+            }
+        } else if (def.category() == VehicleCategory.TANK && isEngineOn() && getThrottle() > 0.1f && getFuel() > 0 && this.random.nextFloat() < 0.45f) {
+            double[] exhaust = VehiclePhysicsEngine.localToWorldOffset(getYRot(), 0, 0, 0.7 * scale, 1.35 * scale, -2.5 * scale);
+            this.level().addParticle(ParticleTypes.SMOKE,
+                    getX() + exhaust[0], getY() + exhaust[1], getZ() + exhaust[2],
+                    0, 0.04, 0);
         }
     }
 
     private void tickServer() {
         VehicleDefinition def = getDefinition();
+
+        // Decay muzzle flash & cannon recoil animations
+        int mf = getMuzzleFlashTicks();
+        if (mf > 0) this.entityData.set(DATA_MUZZLE_FLASH, mf - 1);
+        float rec = getBarrelRecoil();
+        if (rec > 0.0f) this.entityData.set(DATA_BARREL_RECOIL, Math.max(0.0f, rec - 0.14f));
+
+        // Handle burning wreckage & airborne crash death-spiral
+        if (isDestroyed()) {
+            tickDestroyedWreck(def);
+            return;
+        }
+
         reconcileSeatAssignments();
 
         if (flareCooldown > 0) flareCooldown--;
@@ -510,11 +610,14 @@ public class VehicleEntity extends Entity {
         double preSpeed = curVel.length();
         VehiclePhysicsEngine.step(def, physicsState, pilotInput, hasPilot);
 
-        // Apply movement
+        // Apply movement (server-authoritative — synced smoothly to all clients)
         Vec3 nextVel = new Vec3(physicsState.vx, physicsState.vy, physicsState.vz);
         this.setDeltaMovement(nextVel);
         this.setYRot(physicsState.yaw);
         this.move(MoverType.SELF, nextVel);
+        if (nextVel.lengthSqr() > 1e-4) {
+            this.hurtMarked = true;
+        }
 
         // High-speed crash damage for aircraft
         if (def.category().isAircraft() && this.horizontalCollision && preSpeed > 0.85) {
@@ -553,6 +656,61 @@ public class VehicleEntity extends Entity {
                 this.level().playSound(null, getX(), getY(), getZ(),
                         customEngine, SoundSource.NEUTRAL, 0.3f, 0.7f + 0.2f * getThrottle());
             }
+        }
+    }
+
+    private void tickDestroyedWreck(VehicleDefinition def) {
+        int ticks = getWreckTicks() + 1;
+        this.entityData.set(DATA_WRECK_TICKS, ticks);
+
+        if (!this.onGround() && !wreckDetonatedOnGround) {
+            // Dramatic flaming death-spiral for airborne aircraft
+            Vec3 vel = this.getDeltaMovement().multiply(0.985, 1.0, 0.985).add(0.0, -0.055, 0.0);
+            this.setDeltaMovement(vel);
+            this.setYRot(this.getYRot() + 5.5f);
+            this.entityData.set(DATA_PITCH, Math.min(62.0f, getPitchAngle() + 2.2f));
+            this.entityData.set(DATA_ROLL, getRollAngle() + 9.0f);
+            this.move(MoverType.SELF, vel);
+            this.hurtMarked = true;
+            if (this.onGround() || this.horizontalCollision || this.verticalCollision) {
+                triggerFireballDetonation(4.8f);
+                wreckDetonatedOnGround = true;
+                this.entityData.set(DATA_WRECK_TICKS, 1);
+                this.entityData.set(DATA_PITCH, 14.0f);
+                this.entityData.set(DATA_ROLL, 18.0f);
+            }
+            return;
+        }
+
+        // Grounded burning wreck settling
+        Vec3 vel = this.getDeltaMovement().multiply(0.75, 0.9, 0.75).add(0.0, -0.08, 0.0);
+        if (this.onGround() && vel.y < 0) vel = new Vec3(vel.x, 0, vel.z);
+        this.setDeltaMovement(vel);
+        this.move(MoverType.SELF, vel);
+
+        // Secondary ammo cook-off mini-explosions while burning!
+        if (ticks == 38 || ticks == 86) {
+            triggerFireballDetonation(2.2f);
+        }
+
+        // Collapse into scrap metal after 7 seconds (140 ticks) of burning
+        if (ticks >= 140) {
+            if (this.level() instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 1.0, getZ(), 6, 1.2, 0.8, 1.2, 0.05);
+                sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 1.0, getZ(), 24, 1.5, 1.0, 1.5, 0.08);
+            }
+            this.spawnAtLocation(new ItemStack(Items.IRON_INGOT, 3 + this.random.nextInt(5)));
+            this.discard();
+        }
+    }
+
+    private void triggerFireballDetonation(float power) {
+        this.level().explode(this, getX(), getY() + 1.1, getZ(), power, false, Level.ExplosionInteraction.NONE);
+        if (this.level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1.2, getZ(), 2, 0.6, 0.4, 0.6, 0.0);
+            sl.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1.0, getZ(), 45, 1.6, 1.0, 1.6, 0.22);
+            sl.sendParticles(ParticleTypes.LAVA, getX(), getY() + 1.0, getZ(), 24, 1.4, 0.9, 1.4, 0.18);
+            sl.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, getX(), getY() + 1.6, getZ(), 18, 1.2, 0.8, 1.2, 0.08);
         }
     }
 
@@ -678,17 +836,23 @@ public class VehicleEntity extends Entity {
 
     private void fireWeapon(Player shooter, WeaponDefinition weapon, SeatDefinition seat,
                             float aimYaw, float aimPitch, int targetEntityId) {
+        float scale = getDefinition().renderScale();
         double[] muzzleWorld;
         if (seat.turretBound() || getDefinition().hasTurret()) {
             muzzleWorld = VehiclePhysicsEngine.localToWorldOffset(
                     aimYaw, aimPitch, 0.0f,
-                    weapon.muzzleOffsetX(), weapon.muzzleOffsetY(), weapon.muzzleOffsetZ());
+                    weapon.muzzleOffsetX() * scale, weapon.muzzleOffsetY() * scale, weapon.muzzleOffsetZ() * scale);
         } else {
             muzzleWorld = VehiclePhysicsEngine.localToWorldOffset(
                     this.getYRot(), getPitchAngle(), getRollAngle(),
-                    weapon.muzzleOffsetX(), weapon.muzzleOffsetY(), weapon.muzzleOffsetZ());
+                    weapon.muzzleOffsetX() * scale, weapon.muzzleOffsetY() * scale, weapon.muzzleOffsetZ() * scale);
         }
         Vec3 spawnPos = this.position().add(muzzleWorld[0], muzzleWorld[1], muzzleWorld[2]);
+
+        this.entityData.set(DATA_MUZZLE_FLASH, 3);
+        if (weapon.type() == WeaponType.CANNON || weapon.type() == WeaponType.MACHINE_GUN) {
+            this.entityData.set(DATA_BARREL_RECOIL, weapon.type() == WeaponType.CANNON ? 1.0f : 0.35f);
+        }
 
         for (int b = 0; b < weapon.burstCount(); b++) {
             float spreadYaw = aimYaw + (float) ((this.random.nextDouble() - 0.5) * 2.0 * weapon.spread());
@@ -833,7 +997,7 @@ public class VehicleEntity extends Entity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return this.getPassengers().size() < getDefinition().getMaxPassengers();
+        return !isDestroyed() && this.getPassengers().size() < getDefinition().getMaxPassengers();
     }
 
     @Override
@@ -870,15 +1034,18 @@ public class VehicleEntity extends Entity {
     @Nullable
     @Override
     public LivingEntity getControllingPassenger() {
-        Entity pilot = getEntityInSeat(0);
-        if (pilot instanceof LivingEntity living) return living;
-        Entity first = this.getFirstPassenger();
-        return first instanceof LivingEntity living ? living : null;
+        // Vehicle physics are 100% server-authoritative via VehicleControlPayload.
+        // Returning null prevents vanilla ServerboundMoveVehiclePacket from overwriting
+        // server-simulated jet/helicopter/tank movement with a stationary client position!
+        return null;
     }
 
     // --- Interactions: Wrench, Fuel Can, Ammo Box, Boarding ---
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
+        if (isDestroyed()) {
+            return InteractionResult.PASS;
+        }
         ItemStack stack = player.getItemInHand(hand);
         VehicleDefinition def = getDefinition();
 
@@ -991,7 +1158,7 @@ public class VehicleEntity extends Entity {
     // --- Damage & Destruction ---
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source) || this.level().isClientSide() || this.isRemoved()) {
+        if (this.isInvulnerableTo(source) || this.level().isClientSide() || this.isRemoved() || isDestroyed()) {
             return false;
         }
         // Prevent passengers from accidentally punching their own vehicle
@@ -1015,9 +1182,24 @@ public class VehicleEntity extends Entity {
     }
 
     private void destroyVehicle() {
+        if (isDestroyed()) return;
         this.ejectPassengers();
-        this.level().explode(this, getX(), getY() + 1.0, getZ(), 3.8f, false, Level.ExplosionInteraction.NONE);
-        this.discard();
+        this.entityData.set(DATA_DESTROYED, true);
+        this.entityData.set(DATA_WRECK_TICKS, 0);
+        this.entityData.set(DATA_ENGINE_ON, false);
+        this.entityData.set(DATA_THROTTLE, 0.0f);
+        this.entityData.set(DATA_LOCKED_TARGET, -1);
+
+        if (this.onGround() || !getDefinition().category().isAircraft()) {
+            this.wreckDetonatedOnGround = true;
+            triggerFireballDetonation(4.2f);
+            this.entityData.set(DATA_PITCH, 10.0f);
+            this.entityData.set(DATA_ROLL, (this.random.nextBoolean() ? 1 : -1) * 14.0f);
+        } else {
+            // Airborne aircraft explodes in mid-air and enters a flaming death-spiral!
+            this.wreckDetonatedOnGround = false;
+            triggerFireballDetonation(3.0f);
+        }
     }
 
     @Override

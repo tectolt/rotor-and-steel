@@ -17,13 +17,13 @@
   "stallSpeed": 0.0,
   "stepHeight": 0.6,
   "canHover": true,
-  "hitboxWidth": 3.6,
-  "hitboxHeight": 2.6,
+  "hitboxWidth": 4.6,
+  "hitboxHeight": 3.4,
   "maxFlares": 16,
   "flareCooldownTicks": 35,
   "radarRange": 140.0,
   "radarEnabled": true,
-  "cameraDistance": 9.5,
+  "cameraDistance": 13.0,
   "modelPreset": "apache",
   "objModel": "",
   "primaryColor": 4214068,
@@ -40,9 +40,13 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.1,
-      "offsetZ": 0.6,
-      "weaponIds": ["hydra_70", "hellfire_agm114", "chain_gun_30mm"],
+      "offsetY": 1.55,
+      "offsetZ": 0.85,
+      "weaponIds": [
+        "hydra_70",
+        "hellfire_agm114",
+        "chain_gun_30mm"
+      ],
       "turretBound": false,
       "minPitch": -45.0,
       "maxPitch": 35.0,
@@ -52,13 +56,17 @@
       "name": "Gunner",
       "role": "GUNNER",
       "offsetX": 0.0,
-      "offsetY": 0.85,
-      "offsetZ": 2.1,
-      "weaponIds": ["chain_gun_30mm", "hellfire_agm114"],
+      "offsetY": 1.25,
+      "offsetZ": 2.75,
+      "weaponIds": [
+        "chain_gun_30mm",
+        "hellfire_agm114"
+      ],
       "turretBound": true,
       "minPitch": -55.0,
       "maxPitch": 20.0,
       "yawLimit": 120.0
     }
-  ]
+  ],
+  "renderScale": 1.42
 }

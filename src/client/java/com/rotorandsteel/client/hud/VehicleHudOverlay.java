@@ -1,5 +1,6 @@
 package com.rotorandsteel.client.hud;
 
+import com.rotorandsteel.client.RotorAndSteelKeyBindings;
 import com.rotorandsteel.client.ui.ClientUiConfig;
 import com.rotorandsteel.client.ui.HudTheme;
 import com.rotorandsteel.data.SeatDefinition;
@@ -11,6 +12,7 @@ import com.rotorandsteel.entity.VehicleEntity;
 import com.rotorandsteel.entity.VehicleProjectileEntity;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -23,6 +25,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Rotor & Steel multi-theme tactical cockpit HUD:
@@ -30,6 +33,7 @@ import java.util.List;
  *  - Graduated artificial horizon pitch ladder
  *  - True circular entity radar scope with zoom & incoming missile detection
  *  - 3D-projected target lock-on diamond over locked targets
+ *  - Live context-sensitive on-screen Controls Helper card with active key highlights
  *  - Multi-weapon strip, vitals, and toggleable control hints
  */
 public final class VehicleHudOverlay {
@@ -59,17 +63,18 @@ public final class VehicleHudOverlay {
         // 2. Top Scrolling Heading Compass Tape
         drawScrollingCompass(g, font, cx, 6, vehicle, def, theme);
 
-        // 3. Left Telemetry Panel (Airspeed, Throttle/Collective, Flight Modes)
-        drawLeftTelemetry(g, font, 10, cy - 58, vehicle, def, theme);
+        // 3. Left Telemetry Panel (top-left — clear of hotbar & taskbar)
+        drawLeftTelemetry(g, font, 10, 26, vehicle, def, theme);
 
-        // 4. Right Telemetry Panel (Altitude, Hull HP, Fuel, Flares)
-        drawRightTelemetry(g, font, w - 122, cy - 58, vehicle, def, theme);
-
-        // 5. True Circular Entity Radar & Incoming Missile Detector
+        // 4. True Circular Entity Radar & Incoming Missile Detector (top-right)
         boolean incomingMissile = false;
         if (cfg.showRadar && def.radarEnabled() && def.radarRange() > 0) {
-            incomingMissile = drawCircularRadar(g, font, w - 58, 58, 44, vehicle, def, theme, cfg.radarZoom);
+            incomingMissile = drawCircularRadar(g, font, w - 58, 54, 42, vehicle, def, theme, cfg.radarZoom);
         }
+
+        // 5. Right Telemetry Panel (below radar — clear of bottom edge)
+        int rightTelY = (cfg.showRadar && def.radarEnabled()) ? 112 : 26;
+        drawRightTelemetry(g, font, w - 122, rightTelY, vehicle, def, theme);
 
         // 6. 3D-Projected Lock-On Target Diamond + Banner
         drawLockOnTarget(g, font, cx, cy, w, h, mc, vehicle, theme);
@@ -77,8 +82,14 @@ public final class VehicleHudOverlay {
         // 7. Warning Banners (Missile Warning, Stall, Low Fuel, Critical HP)
         drawWarnings(g, font, cx, 36, vehicle, def, incomingMissile);
 
-        // 8. Bottom Weapon Strip, Seat Badge & Control Hints
-        drawBottomWeaponPanel(g, font, cx, h - 58, player, vehicle, def, theme, cfg.showControlHints);
+        // 8. Live Context-Sensitive On-Screen Controls Helper Card (left side below telemetry, always visible!)
+        if (cfg.showControlHints) {
+            int helperY = Math.min(140, Math.max(26, h - 156));
+            drawControlsHelperCard(g, font, mc, 10, helperY, player, vehicle, def, theme);
+        }
+
+        // 9. Bottom Weapon Strip & Seat Badge (elevated safely above hotbar, hearts, XP bar & taskbar!)
+        drawBottomWeaponPanel(g, font, cx, h - 88, player, vehicle, def, theme);
     }
 
     private static void drawReticleAndPitchLadder(GuiGraphics g, Font font, int cx, int cy,
@@ -431,9 +442,104 @@ public final class VehicleHudOverlay {
         g.drawString(font, msg, cx - tw / 2, y, color, false);
     }
 
+    private static void drawControlsHelperCard(GuiGraphics g, Font font, Minecraft mc, int x, int y,
+                                               LocalPlayer player, VehicleEntity vehicle,
+                                               VehicleDefinition def, HudTheme theme) {
+        int cardW = 164;
+        int cardH = 92;
+        g.fill(x, y, x + cardW, y + cardH, theme.panelBg);
+        g.renderOutline(x, y, cardW, cardH, theme.dim);
+
+        // Header + Guide hotkey badge
+        String helpKey = shortKey(RotorAndSteelKeyBindings.KEY_CONTROLS_HELP);
+        g.drawString(font, "CONTROLS", x + 5, y + 4, theme.accent, false);
+        String guideTag = "[" + helpKey + "] Guide";
+        g.drawString(font, guideTag, x + cardW - font.width(guideTag) - 5, y + 4, theme.primary, false);
+        g.fill(x + 4, y + 14, x + cardW - 4, y + 15, theme.dim);
+
+        boolean upDown = mc.options.keyUp.isDown() || mc.options.keyDown.isDown();
+        boolean lrDown = mc.options.keyLeft.isDown() || mc.options.keyRight.isDown();
+        boolean colDown = mc.options.keyJump.isDown() || RotorAndSteelKeyBindings.KEY_DESCEND.isDown();
+        boolean fireDown = mc.options.keyAttack.isDown() || RotorAndSteelKeyBindings.KEY_FIRE.isDown();
+
+        int ry = y + 18;
+        switch (def.category()) {
+            case HELICOPTER -> {
+                drawHelperRow(g, font, x + 5, ry, "SPC/CTL", "Collective Up/Dn", colDown, theme);
+                drawHelperRow(g, font, x + 5, ry + 12, "W/S A/D", "Pitch / Strafe", upDown || lrDown, theme);
+                drawHelperRow(g, font, x + 5, ry + 24, shortKey(RotorAndSteelKeyBindings.KEY_HOVER_GEAR),
+                        "Auto-Hover (" + (vehicle.isHoverMode() ? "ON" : "OFF") + ")", vehicle.isHoverMode(), theme);
+            }
+            case PLANE -> {
+                drawHelperRow(g, font, x + 5, ry, "SPC/CTL", "Jet Throttle", colDown, theme);
+                drawHelperRow(g, font, x + 5, ry + 12, "A/D+MSE", "Bank / Pitch", lrDown, theme);
+                drawHelperRow(g, font, x + 5, ry + 24, shortKey(RotorAndSteelKeyBindings.KEY_HOVER_GEAR),
+                        "Gear (" + (vehicle.isLandingGearDown() ? "DOWN" : "UP") + ")", !vehicle.isLandingGearDown(), theme);
+            }
+            case TANK -> {
+                drawHelperRow(g, font, x + 5, ry, "W/S", "Drive Fwd / Rev", upDown, theme);
+                drawHelperRow(g, font, x + 5, ry + 12, "A/D", "Pivot Steer Hull", lrDown, theme);
+                drawHelperRow(g, font, x + 5, ry + 24, "MOUSE", "Aim 360° Turret", false, theme);
+            }
+            case TURRET -> {
+                drawHelperRow(g, font, x + 5, ry, "MOUSE", "Aim 360° Sky/Gnd", false, theme);
+                drawHelperRow(g, font, x + 5, ry + 12, shortKey(RotorAndSteelKeyBindings.KEY_CYCLE_WEAPON), "Vulcan / Stinger", false, theme);
+                drawHelperRow(g, font, x + 5, ry + 24, shortKey(RotorAndSteelKeyBindings.KEY_CREW_CONSOLE), "Radar & Avionics", false, theme);
+            }
+        }
+
+        // Common weapon + seat + flare row
+        String wpnKeys = "LMB/" + shortKey(RotorAndSteelKeyBindings.KEY_CYCLE_WEAPON);
+        drawHelperRow(g, font, x + 5, ry + 36, wpnKeys, "Fire / Switch Wpn", fireDown, theme);
+        String utilKeys = shortKey(RotorAndSteelKeyBindings.KEY_FLARES) + "/" + shortKey(RotorAndSteelKeyBindings.KEY_SWITCH_SEAT) + "/" + shortKey(RotorAndSteelKeyBindings.KEY_CREW_CONSOLE);
+        drawHelperRow(g, font, x + 5, ry + 48, utilKeys, "Flares / Seat / UI", false, theme);
+
+        // Dynamic smart flight/combat tip bar at bottom of card
+        String smartTip = computeSmartTip(vehicle, def);
+        g.fill(x + 4, y + cardH - 13, x + cardW - 4, y + cardH - 2, 0x88102818);
+        g.drawString(font, smartTip, x + 6, y + cardH - 11, ALERT_AMBER, false);
+    }
+
+    private static void drawHelperRow(GuiGraphics g, Font font, int x, int y, String keyText, String desc,
+                                      boolean active, HudTheme theme) {
+        int pillW = 46;
+        g.fill(x, y, x + pillW, y + 10, active ? theme.primary : 0x88102418);
+        g.renderOutline(x, y, pillW, 10, active ? theme.primary : theme.dim);
+        int kw = font.width(keyText);
+        g.drawString(font, keyText, x + Math.max(2, (pillW - kw) / 2), y + 1, active ? 0xFF041008 : theme.primary, false);
+        g.drawString(font, desc, x + pillW + 4, y + 1, 0xFFDCEEE2, false);
+    }
+
+    private static String computeSmartTip(VehicleEntity vehicle, VehicleDefinition def) {
+        if (!vehicle.isEngineOn()) {
+            return "Press [" + shortKey(RotorAndSteelKeyBindings.KEY_ENGINE) + "] to start engine";
+        }
+        if (vehicle.getLockedTargetId() >= 0 && vehicle.getLockProgress() >= 0.99f) {
+            return "LOCKED! Click LMB to fire!";
+        }
+        return switch (def.category()) {
+            case HELICOPTER -> vehicle.getRotorSpeed() < 0.7f
+                    ? "Hold SPACE to spool rotors"
+                    : (vehicle.onGround() ? "Hold SPACE to lift off!" : "Shift = Dismount | [H] Hover");
+            case PLANE -> vehicle.onGround()
+                    ? "Hold SPACE + pull mouse up!"
+                    : (vehicle.isLandingGearDown() ? "Press [H] to raise gear!" : "A/D to bank | Shift = Eject");
+            case TANK -> "Mouse aims cannon | [G] MG";
+            case TURRET -> "Aim at target for SAM lock";
+        };
+    }
+
+    private static String shortKey(KeyMapping key) {
+        if (key == null) return "?";
+        String s = key.getTranslatedKeyMessage().getString().toUpperCase(Locale.ROOT);
+        if (s.equals("LEFT CONTROL")) return "CTL";
+        if (s.equals("SPACE")) return "SPC";
+        return s.length() > 4 ? s.substring(0, 4) : s;
+    }
+
     private static void drawBottomWeaponPanel(GuiGraphics g, Font font, int cx, int y,
                                               LocalPlayer player, VehicleEntity vehicle,
-                                              VehicleDefinition def, HudTheme theme, boolean showHints) {
+                                              VehicleDefinition def, HudTheme theme) {
         int seatIdx = Math.max(0, vehicle.getSeatIndex(player));
         SeatDefinition seat = def.getSeat(seatIdx);
 
@@ -465,7 +571,7 @@ public final class VehicleHudOverlay {
             }
         }
 
-        int boxW = 266;
+        int boxW = 256;
         int boxH = 36;
         int left = cx - boxW / 2;
         g.fill(left, y, left + boxW, y + boxH, theme.panelBg);
@@ -498,12 +604,6 @@ public final class VehicleHudOverlay {
             drawBar(g, left + 6, y + 30, boxW - 12, 3, reloadProg, ALERT_AMBER);
         } else if (maxAmmo > 0) {
             drawBar(g, left + 6, y + 30, boxW - 12, 3, (float) ammo / maxAmmo, theme.primary);
-        }
-
-        if (showHints) {
-            String hint = "[LMB/F] Fire  [G] Wpn  [R] Reload  [X] Flares  [H] Hover/Gear  [Z] Seat  [U] Console  [V] Hangar";
-            int hw = font.width(hint);
-            g.drawString(font, hint, cx - hw / 2, y + 41, theme.dim, true);
         }
     }
 

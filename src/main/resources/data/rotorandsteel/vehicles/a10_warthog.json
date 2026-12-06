@@ -17,13 +17,13 @@
   "stallSpeed": 0.42,
   "stepHeight": 0.6,
   "canHover": false,
-  "hitboxWidth": 4.4,
-  "hitboxHeight": 2.3,
+  "hitboxWidth": 5.4,
+  "hitboxHeight": 3.0,
   "maxFlares": 24,
   "flareCooldownTicks": 25,
   "radarRange": 150.0,
   "radarEnabled": true,
-  "cameraDistance": 11.5,
+  "cameraDistance": 15.0,
   "modelPreset": "warthog",
   "objModel": "",
   "primaryColor": 5528416,
@@ -40,13 +40,19 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.15,
-      "offsetZ": 1.6,
-      "weaponIds": ["gau8_avenger", "hydra_70", "hellfire_agm114", "mk82_bomb"],
+      "offsetY": 1.55,
+      "offsetZ": 2.25,
+      "weaponIds": [
+        "gau8_avenger",
+        "hydra_70",
+        "hellfire_agm114",
+        "mk82_bomb"
+      ],
       "turretBound": false,
       "minPitch": -75.0,
       "maxPitch": 75.0,
       "yawLimit": 0.0
     }
-  ]
+  ],
+  "renderScale": 1.48
 }

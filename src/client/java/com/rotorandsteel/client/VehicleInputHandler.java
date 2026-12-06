@@ -1,6 +1,7 @@
 package com.rotorandsteel.client;
 
 import com.rotorandsteel.client.ui.ClientUiConfig;
+import com.rotorandsteel.client.ui.ControlsHelpScreen;
 import com.rotorandsteel.client.ui.VehicleCrewScreen;
 import com.rotorandsteel.client.ui.VehicleHangarScreen;
 import com.rotorandsteel.entity.VehicleEntity;
@@ -24,6 +25,12 @@ public final class VehicleInputHandler {
         // Global Hangar & Pack Browser hotkey (works on foot or in vehicle)
         while (RotorAndSteelKeyBindings.KEY_HANGAR.consumeClick()) {
             mc.setScreen(new VehicleHangarScreen());
+            return;
+        }
+
+        // Global Controls & Flight Guide hotkey (auto-selects current vehicle tab)
+        while (RotorAndSteelKeyBindings.KEY_CONTROLS_HELP.consumeClick()) {
+            mc.setScreen(new ControlsHelpScreen(null));
             return;
         }
 

@@ -113,25 +113,31 @@ public class VehicleCrewScreen extends Screen {
             this.onClose();
         }).bounds(boxX + 278, row1Y, 90, 20).build());
 
-        // Row 2: Client HUD & Radar customization
+        // Row 2: Client HUD, Radar & Controls Guide
         ClientUiConfig cfg = ClientUiConfig.get();
         this.addRenderableWidget(Button.builder(Component.literal("HUD: " + cfg.hudTheme.label), b -> {
             cfg.cycleTheme();
             b.setMessage(Component.literal("HUD: " + cfg.hudTheme.label));
-        }).bounds(boxX + 12, row2Y, 114, 20).build());
+        }).bounds(boxX + 12, row2Y, 102, 20).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal(String.format("Radar: %.1fx", cfg.radarZoom)), b -> {
+        this.addRenderableWidget(Button.builder(Component.literal(String.format("Rdr: %.1fx", cfg.radarZoom)), b -> {
             cfg.cycleRadarZoom();
-            b.setMessage(Component.literal(String.format("Radar: %.1fx", cfg.radarZoom)));
-        }).bounds(boxX + 130, row2Y, 84, 20).build());
+            b.setMessage(Component.literal(String.format("Rdr: %.1fx", cfg.radarZoom)));
+        }).bounds(boxX + 118, row2Y, 64, 20).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("Hints: " + (cfg.showControlHints ? "ON" : "OFF")), b -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Helper: " + (cfg.showControlHints ? "ON" : "OFF")), b -> {
             cfg.toggleControlHints();
-            b.setMessage(Component.literal("Hints: " + (cfg.showControlHints ? "ON" : "OFF")));
-        }).bounds(boxX + 218, row2Y, 82, 20).build());
+            b.setMessage(Component.literal("Helper: " + (cfg.showControlHints ? "ON" : "OFF")));
+        }).bounds(boxX + 186, row2Y, 72, 20).build());
+
+        this.addRenderableWidget(Button.builder(Component.literal("Guide ?"), b -> {
+            if (this.minecraft != null) {
+                this.minecraft.setScreen(new ControlsHelpScreen(this));
+            }
+        }).bounds(boxX + 262, row2Y, 54, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.literal("Close"), b -> this.onClose())
-                .bounds(boxX + 304, row2Y, 64, 20).build());
+                .bounds(boxX + 320, row2Y, 48, 20).build());
     }
 
     @Override

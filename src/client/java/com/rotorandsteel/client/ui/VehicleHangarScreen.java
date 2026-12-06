@@ -146,15 +146,21 @@ public class VehicleHangarScreen extends Screen {
                     ClientUiConfig.get().cycleTheme();
                     btn.setMessage(Component.literal("HUD: " + ClientUiConfig.get().hudTheme.label));
                     showStatus("Switched HUD theme to " + ClientUiConfig.get().hudTheme.label);
-                }).bounds(bx + 186, by, 118, 20).build());
+                }).bounds(bx + 184, by, 108, 20).build());
 
-        this.addRenderableWidget(Button.builder(Component.literal("Reload Packs"), btn -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Reload"), btn -> {
             ObjModelLoader.clearCache();
             showStatus("Cleared OBJ & texture cache — custom resource packs refreshed!");
-        }).bounds(bx + 308, by, 88, 20).build());
+        }).bounds(bx + 296, by, 54, 20).build());
+
+        this.addRenderableWidget(Button.builder(Component.literal("Controls ?"), btn -> {
+            if (this.minecraft != null) {
+                this.minecraft.setScreen(new ControlsHelpScreen(this));
+            }
+        }).bounds(bx + 354, by, 68, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.literal("Close"), btn -> this.onClose())
-                .bounds(rightPanelX + rightPanelW - 52, by, 52, 20).build());
+                .bounds(rightPanelX + rightPanelW - 46, by, 46, 20).build());
     }
 
     @Nullable

@@ -28,6 +28,7 @@ public record VehicleDefinition(
         double radarRange,
         boolean radarEnabled,
         float cameraDistance,
+        float renderScale,
         String modelPreset,
         String objModel,
         String texture,
@@ -55,6 +56,7 @@ public record VehicleDefinition(
         if (hitboxWidth <= 0.5f) hitboxWidth = 3.0f;
         if (hitboxHeight <= 0.5f) hitboxHeight = 2.0f;
         if (cameraDistance <= 2.0f) cameraDistance = 8.0f;
+        if (renderScale <= 0.1f) renderScale = 1.0f;
         if (modelPreset == null || modelPreset.isBlank()) modelPreset = category.name().toLowerCase();
         if (packName == null || packName.isBlank()) packName = "Built-in";
         if (turretSlewRate <= 0) turretSlewRate = 6.0f;
