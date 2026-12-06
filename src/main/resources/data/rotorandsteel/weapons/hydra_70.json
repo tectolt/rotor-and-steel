@@ -4,7 +4,7 @@
   "type": "ROCKET",
   "damage": 20.0,
   "explosionPower": 2.6,
-  "breakBlocks": false,
+  "breakBlocks": true,
   "projectileSpeed": 2.6,
   "gravity": 0.006,
   "spread": 1.6,

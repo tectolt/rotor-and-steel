@@ -30,5 +30,8 @@
   "key.rotorandsteel.hangar": "Open Tactical Hangar & Pack Browser",
   "key.rotorandsteel.crew_console": "Open Vehicle Crew & Avionics Console",
   "key.rotorandsteel.hud_theme": "Cycle Cockpit HUD Theme",
-  "key.rotorandsteel.controls_help": "Open Flight & Controls Guide"
+  "key.rotorandsteel.controls_help": "Open Flight & Controls Guide",
+
+  "gamerule.vehicleExplosionBlockDamage": "Vehicle Explosions Destroy Blocks",
+  "gamerule.vehicleExplosionBlockDamage.description": "Whether missiles, bombs, rockets, tank shells, and crashing vehicles carve craters and destroy blocks."
 }

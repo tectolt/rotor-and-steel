@@ -1,5 +1,6 @@
 package com.rotorandsteel.entity;
 
+import com.rotorandsteel.RotorAndSteelMod;
 import com.rotorandsteel.data.VehicleDataRegistry;
 import com.rotorandsteel.data.SeatDefinition;
 import com.rotorandsteel.data.VehicleCategory;
@@ -705,7 +706,12 @@ public class VehicleEntity extends Entity {
     }
 
     private void triggerFireballDetonation(float power) {
-        this.level().explode(this, getX(), getY() + 1.1, getZ(), power, false, Level.ExplosionInteraction.NONE);
+        boolean allowBlockDamage = this.level().getGameRules().getBoolean(RotorAndSteelMod.RULE_EXPLOSION_BLOCK_DAMAGE);
+        Level.ExplosionInteraction interaction = allowBlockDamage
+                ? Level.ExplosionInteraction.TNT
+                : Level.ExplosionInteraction.NONE;
+        boolean igniteFire = allowBlockDamage && power >= 3.5f;
+        this.level().explode(this, getX(), getY() + 1.1, getZ(), power, igniteFire, interaction);
         if (this.level() instanceof ServerLevel sl) {
             sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1.2, getZ(), 2, 0.6, 0.4, 0.6, 0.0);
             sl.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1.0, getZ(), 45, 1.6, 1.0, 1.6, 0.22);

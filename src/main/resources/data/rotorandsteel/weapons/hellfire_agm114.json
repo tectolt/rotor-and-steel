@@ -4,7 +4,7 @@
   "type": "MISSILE",
   "damage": 45.0,
   "explosionPower": 4.0,
-  "breakBlocks": false,
+  "breakBlocks": true,
   "projectileSpeed": 2.4,
   "gravity": 0.0,
   "spread": 0.2,

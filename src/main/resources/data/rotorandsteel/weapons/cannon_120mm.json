@@ -4,7 +4,7 @@
   "type": "CANNON",
   "damage": 60.0,
   "explosionPower": 4.2,
-  "breakBlocks": false,
+  "breakBlocks": true,
   "projectileSpeed": 3.8,
   "gravity": 0.025,
   "spread": 0.15,

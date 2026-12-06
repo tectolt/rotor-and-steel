@@ -70,5 +70,17 @@ class VehicleDataRegistryTest {
         WeaponDefinition hellfire = VehicleDataRegistry.getWeapon("hellfire_agm114").orElseThrow();
         assertTrue(hellfire.requiresLockOn());
         assertTrue(hellfire.explosionPower() > 0);
+        assertTrue(hellfire.breakBlocks());
+    }
+
+    @Test
+    void explosiveWeaponsEnableBlockDamage() {
+        for (WeaponDefinition weapon : VehicleDataRegistry.allWeapons()) {
+            if (weapon.explosionPower() > 0.0f) {
+                assertTrue(weapon.breakBlocks(), weapon.id() + " should have breakBlocks=true");
+            } else {
+                assertFalse(weapon.breakBlocks(), weapon.id() + " is kinetic and should have breakBlocks=false");
+            }
+        }
     }
 }

@@ -217,10 +217,20 @@ public class VehicleProjectileEntity extends Entity {
 
             Vec3 impactPos = hit.getLocation();
             if (this.explosionPower > 0.0f) {
-                Level.ExplosionInteraction interaction = this.breakBlocks
+                boolean allowBlockDamage = this.breakBlocks
+                        && this.level().getGameRules().getBoolean(com.rotorandsteel.RotorAndSteelMod.RULE_EXPLOSION_BLOCK_DAMAGE);
+                Level.ExplosionInteraction interaction = allowBlockDamage
                         ? Level.ExplosionInteraction.TNT
                         : Level.ExplosionInteraction.NONE;
-                this.level().explode(this, impactPos.x, impactPos.y, impactPos.z, this.explosionPower, false, interaction);
+                boolean igniteFire = allowBlockDamage && this.explosionPower >= 4.0f;
+                this.level().explode(this, impactPos.x, impactPos.y, impactPos.z, this.explosionPower, igniteFire, interaction);
+                if (this.level() instanceof ServerLevel sl && this.explosionPower >= 2.2f) {
+                    int flameCount = (int) (this.explosionPower * 7.0f);
+                    sl.sendParticles(ParticleTypes.FLAME, impactPos.x, impactPos.y + 0.3, impactPos.z,
+                            flameCount, this.explosionPower * 0.25, this.explosionPower * 0.2, this.explosionPower * 0.25, 0.16);
+                    sl.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, impactPos.x, impactPos.y + 0.5, impactPos.z,
+                            Math.max(4, (int) (this.explosionPower * 2.5f)), this.explosionPower * 0.2, 0.3, this.explosionPower * 0.2, 0.05);
+                }
             }
 
             if (hit instanceof BlockHitResult && this.level() instanceof ServerLevel serverLevel) {

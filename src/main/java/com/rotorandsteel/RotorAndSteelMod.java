@@ -9,18 +9,25 @@ import com.rotorandsteel.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.world.level.GameRules;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class RotorAndSteelMod implements ModInitializer {
     public static final String MOD_ID = "rotorandsteel";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+    public static final GameRules.Key<GameRules.BooleanValue> RULE_EXPLOSION_BLOCK_DAMAGE =
+            GameRuleRegistry.register("vehicleExplosionBlockDamage", GameRules.Category.MISC,
+                    GameRuleFactory.createBooleanRule(true));
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);

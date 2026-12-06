@@ -4,7 +4,7 @@
   "type": "BOMB",
   "damage": 55.0,
   "explosionPower": 5.5,
-  "breakBlocks": false,
+  "breakBlocks": true,
   "projectileSpeed": 0.4,
   "gravity": 0.055,
   "spread": 0.3,
