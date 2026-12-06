@@ -150,6 +150,31 @@ public final class VehicleDataRegistry {
                 LOGGER.error("Failed to parse bundled vehicle {}", path, e);
             }
         }
+        // Load bundled built-in Cold War Pack (DEFAULT_ENABLED built-in resource/data pack)
+        loadClasspathWeapon(cl, "resourcepacks/cold_war_pack/data/hind_pack/weapons/s8_rocket.json");
+        loadClasspathVehicle(cl, "resourcepacks/cold_war_pack/data/hind_pack/vehicles/mi24_hind.json");
+    }
+
+    private static void loadClasspathWeapon(ClassLoader cl, String path) {
+        try (InputStream is = cl.getResourceAsStream(path)) {
+            if (is != null) {
+                WeaponDefinition def = parseWeapon(new InputStreamReader(is, StandardCharsets.UTF_8));
+                if (def != null) WEAPONS.put(def.id(), def);
+            }
+        } catch (Exception e) {
+            LOGGER.error("Failed to parse bundled pack weapon {}", path, e);
+        }
+    }
+
+    private static void loadClasspathVehicle(ClassLoader cl, String path) {
+        try (InputStream is = cl.getResourceAsStream(path)) {
+            if (is != null) {
+                VehicleDefinition def = parseVehicle(new InputStreamReader(is, StandardCharsets.UTF_8));
+                if (def != null) VEHICLES.put(def.id(), def);
+            }
+        } catch (Exception e) {
+            LOGGER.error("Failed to parse bundled pack vehicle {}", path, e);
+        }
     }
 
     public static synchronized String serializeAllToJson() {

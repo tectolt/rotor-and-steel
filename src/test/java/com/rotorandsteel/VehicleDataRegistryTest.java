@@ -20,8 +20,8 @@ class VehicleDataRegistryTest {
 
     @Test
     void loadsAllBuiltInVehiclesAndWeapons() {
-        assertEquals(6, VehicleDataRegistry.allVehicles().size());
-        assertEquals(11, VehicleDataRegistry.allWeapons().size());
+        assertEquals(7, VehicleDataRegistry.allVehicles().size());
+        assertEquals(12, VehicleDataRegistry.allWeapons().size());
 
         assertTrue(VehicleDataRegistry.getVehicle("ah64_apache").isPresent());
         assertTrue(VehicleDataRegistry.getVehicle("uh60_blackhawk").isPresent());
@@ -29,6 +29,7 @@ class VehicleDataRegistryTest {
         assertTrue(VehicleDataRegistry.getVehicle("a10_warthog").isPresent());
         assertTrue(VehicleDataRegistry.getVehicle("m1a2_abrams").isPresent());
         assertTrue(VehicleDataRegistry.getVehicle("m163_vulcan").isPresent());
+        assertTrue(VehicleDataRegistry.getVehicle("mi24_hind").isPresent());
     }
 
     @Test
@@ -63,8 +64,8 @@ class VehicleDataRegistryTest {
         assertTrue(VehicleDataRegistry.allVehicles().isEmpty());
 
         VehicleDataRegistry.applySyncedJson(snapshot);
-        assertEquals(6, VehicleDataRegistry.allVehicles().size());
-        assertEquals(11, VehicleDataRegistry.allWeapons().size());
+        assertEquals(7, VehicleDataRegistry.allVehicles().size());
+        assertEquals(12, VehicleDataRegistry.allWeapons().size());
 
         WeaponDefinition hellfire = VehicleDataRegistry.getWeapon("hellfire_agm114").orElseThrow();
         assertTrue(hellfire.requiresLockOn());
