@@ -39,9 +39,9 @@
     {
       "name": "Pilot",
       "role": "PILOT",
-      "offsetX": -0.75,
-      "offsetY": 0.78,
-      "offsetZ": 2.48,
+      "offsetX": -0.7,
+      "offsetY": 0.72,
+      "offsetZ": 2.4,
       "weaponIds": [
         "hydra_70"
       ],
@@ -53,9 +53,9 @@
     {
       "name": "Co-Pilot",
       "role": "PASSENGER",
-      "offsetX": 0.75,
-      "offsetY": 0.78,
-      "offsetZ": 2.48,
+      "offsetX": 0.7,
+      "offsetY": 0.72,
+      "offsetZ": 2.4,
       "weaponIds": [],
       "turretBound": false,
       "minPitch": -30.0,
@@ -65,8 +65,8 @@
     {
       "name": "Left Door Gunner",
       "role": "GUNNER",
-      "offsetX": -1.48,
-      "offsetY": 0.78,
+      "offsetX": -1.45,
+      "offsetY": 0.72,
       "offsetZ": 0.15,
       "weaponIds": [
         "minigun_762"
@@ -79,8 +79,8 @@
     {
       "name": "Right Door Gunner",
       "role": "GUNNER",
-      "offsetX": 1.48,
-      "offsetY": 0.78,
+      "offsetX": 1.45,
+      "offsetY": 0.72,
       "offsetZ": 0.15,
       "weaponIds": [
         "minigun_762"
@@ -101,10 +101,10 @@
     "barrel": "",
     "scale": 1.0,
     "offsetY": 0.0,
-    "rotorPivotY": 2.75,
-    "rotorPivotZ": 0.1,
-    "tailRotorPivotX": 0.24,
-    "tailRotorPivotY": 2.35,
-    "tailRotorPivotZ": -5.72
+    "rotorPivotY": 2.86,
+    "rotorPivotZ": 0.2,
+    "tailRotorPivotX": 0.2,
+    "tailRotorPivotY": 2.75,
+    "tailRotorPivotZ": -6.08
   }
 }

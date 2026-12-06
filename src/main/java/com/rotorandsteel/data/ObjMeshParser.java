@@ -18,6 +18,7 @@ public final class ObjMeshParser {
     public static final int MAT_METAL = 1;
     public static final int MAT_GLASS = 2;
     public static final int MAT_GLOW = 3;
+    public static final int MAT_HUD = 4;
 
     private ObjMeshParser() {}
 
@@ -26,7 +27,7 @@ public final class ObjMeshParser {
             List<float[]> uvs,
             List<float[]> normals,
             List<int[][]> triangles, // 3 vertices: {vIdx, vtIdx, vnIdx}
-            int[] triangleMaterials  // per-triangle material ID (MAT_HULL / MAT_METAL / MAT_GLASS / MAT_GLOW)
+            int[] triangleMaterials  // per-triangle material ID
     ) {
         public ParsedObjMesh(List<float[]> vertices, List<float[]> uvs, List<float[]> normals, List<int[][]> triangles) {
             this(vertices, uvs, normals, triangles, new int[triangles.size()]);
@@ -55,7 +56,8 @@ public final class ObjMeshParser {
                 case "usemtl" -> {
                     if (parts.length >= 2) {
                         String m = parts[1].toLowerCase(Locale.ROOT);
-                        if (m.contains("glass") || m.contains("canopy")) currentMat = MAT_GLASS;
+                        if (m.contains("hud")) currentMat = MAT_HUD;
+                        else if (m.contains("glass") || m.contains("canopy")) currentMat = MAT_GLASS;
                         else if (m.contains("glow") || m.contains("emissive") || m.contains("light")) currentMat = MAT_GLOW;
                         else if (m.contains("metal") || m.contains("gun") || m.contains("dark")) currentMat = MAT_METAL;
                         else currentMat = MAT_HULL;

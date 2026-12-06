@@ -40,7 +40,7 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.0,
+      "offsetY": 1.06,
       "offsetZ": 3.05,
       "weaponIds": [
         "vulcan_20mm",

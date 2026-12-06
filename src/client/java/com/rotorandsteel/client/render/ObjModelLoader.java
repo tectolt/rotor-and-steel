@@ -59,18 +59,24 @@ public final class ObjModelLoader implements SimpleSynchronousResourceReloadList
             // Pass 1: Opaque hull + metal (crisp depth-tested RenderType.entityCutoutNoCull!)
             VertexConsumer opaqueVc = buffer.getBuffer(RenderType.entityCutoutNoCull(hullTexture));
             emitMaterialPass(poseStack, opaqueVc, ObjMeshParser.MAT_HULL, fallbackRgb, textured, damageShade, 1.0f, packedLight);
-            emitMaterialPass(poseStack, opaqueVc, ObjMeshParser.MAT_METAL, fallbackRgb, textured, damageShade * 0.92f, 1.0f, packedLight);
+            emitMaterialPass(poseStack, opaqueVc, ObjMeshParser.MAT_METAL, fallbackRgb, textured, damageShade * 0.96f, 1.0f, packedLight);
 
-            // Pass 2: Emissive lights, HUD glass & cockpit MFDs (full-bright)
+            // Pass 2: Full-bright opaque cockpit MFDs & nav lights
             if (hasMaterial(ObjMeshParser.MAT_GLOW)) {
                 VertexConsumer glowVc = buffer.getBuffer(RenderType.entityCutoutNoCull(hullTexture));
                 emitMaterialPass(poseStack, glowVc, ObjMeshParser.MAT_GLOW, 0xFFFFFF, true, 1.0f, 1.0f, FULL_BRIGHT);
             }
 
-            // Pass 3: Translucent reflective canopy glass (hidden in 1st-person cockpit view for crystal-clear visibility!)
+            // Pass 3: Subtle translucent emerald HUD combiner glass inside the cockpit (always visible in 1st-person!)
+            if (hasMaterial(ObjMeshParser.MAT_HUD)) {
+                VertexConsumer hudVc = buffer.getBuffer(RenderType.entityTranslucent(hullTexture));
+                emitMaterialPass(poseStack, hudVc, ObjMeshParser.MAT_HUD, 0xFFFFFF, true, 1.0f, 0.42f, FULL_BRIGHT);
+            }
+
+            // Pass 4: Sleek glossy reflective tinted canopy glass (auto-hidden when seated inside in 1st-person!)
             if (!hideGlassInFirstPerson && hasMaterial(ObjMeshParser.MAT_GLASS)) {
                 VertexConsumer glassVc = buffer.getBuffer(RenderType.entityTranslucent(glassTexture));
-                emitMaterialPass(poseStack, glassVc, ObjMeshParser.MAT_GLASS, 0xFFFFFF, true, damageShade, 0.72f, packedLight);
+                emitMaterialPass(poseStack, glassVc, ObjMeshParser.MAT_GLASS, 0xFFFFFF, true, damageShade, 0.44f, packedLight);
             }
         }
 
@@ -93,6 +99,7 @@ public final class ObjModelLoader implements SimpleSynchronousResourceReloadList
         ) {
             PoseStack.Pose pose = poseStack.last();
             Matrix4f mat = pose.pose();
+            org.joml.Matrix3f normMat = pose.normal();
 
             float baseR = (textured ? 1.0f : ((rgbColor >> 16) & 0xFF) / 255.0f) * brightnessScale;
             float baseG = (textured ? 1.0f : ((rgbColor >> 8) & 0xFF) / 255.0f) * brightnessScale;
@@ -104,25 +111,26 @@ public final class ObjModelLoader implements SimpleSynchronousResourceReloadList
             var tris = parsed.triangles();
             int[] mats = parsed.triangleMaterials();
 
-            // Key light vector (normalized diagonal top-front-right) for crisp MCHeli-style metallic shading
-            final float lx = 0.42f, ly = 0.80f, lz = 0.43f;
+            // World-space sun key light & half-vector for crisp Blinn-Phong metallic & glass sheen
+            final float lx = 0.38f, ly = 0.84f, lz = 0.39f;
+            final float hx = 0.25f, hy = 0.92f, hz = 0.29f;
 
             for (int t = 0; t < tris.size(); t++) {
                 if (mats[t] != targetMaterial) continue;
                 int[][] tri = tris.get(t);
                 // Emit quad with repeated 3rd vertex (Minecraft entity vertex formats use QUADS!)
-                emitVertex(mat, pose, consumer, verts, uvs, norms, tri[0], baseR, baseG, baseB, alpha, light, lx, ly, lz, targetMaterial);
-                emitVertex(mat, pose, consumer, verts, uvs, norms, tri[1], baseR, baseG, baseB, alpha, light, lx, ly, lz, targetMaterial);
-                emitVertex(mat, pose, consumer, verts, uvs, norms, tri[2], baseR, baseG, baseB, alpha, light, lx, ly, lz, targetMaterial);
-                emitVertex(mat, pose, consumer, verts, uvs, norms, tri[2], baseR, baseG, baseB, alpha, light, lx, ly, lz, targetMaterial);
+                emitVertex(mat, normMat, pose, consumer, verts, uvs, norms, tri[0], baseR, baseG, baseB, alpha, light, lx, ly, lz, hx, hy, hz, targetMaterial);
+                emitVertex(mat, normMat, pose, consumer, verts, uvs, norms, tri[1], baseR, baseG, baseB, alpha, light, lx, ly, lz, hx, hy, hz, targetMaterial);
+                emitVertex(mat, normMat, pose, consumer, verts, uvs, norms, tri[2], baseR, baseG, baseB, alpha, light, lx, ly, lz, hx, hy, hz, targetMaterial);
+                emitVertex(mat, normMat, pose, consumer, verts, uvs, norms, tri[2], baseR, baseG, baseB, alpha, light, lx, ly, lz, hx, hy, hz, targetMaterial);
             }
         }
 
         private static void emitVertex(
-                Matrix4f mat, PoseStack.Pose pose, VertexConsumer consumer,
+                Matrix4f mat, org.joml.Matrix3f normMat, PoseStack.Pose pose, VertexConsumer consumer,
                 java.util.List<float[]> verts, java.util.List<float[]> uvs, java.util.List<float[]> norms,
                 int[] idx, float baseR, float baseG, float baseB, float alpha, int light,
-                float lx, float ly, float lz, int matId
+                float lx, float ly, float lz, float hx, float hy, float hz, int matId
         ) {
             int vIdx = idx[0];
             int vtIdx = idx[1];
@@ -132,17 +140,51 @@ public final class ObjModelLoader implements SimpleSynchronousResourceReloadList
             float[] uv = (vtIdx >= 0 && vtIdx < uvs.size()) ? uvs.get(vtIdx) : new float[]{0.5f, 0.5f};
             float[] n = (vnIdx >= 0 && vnIdx < norms.size()) ? norms.get(vnIdx) : new float[]{0, 1, 0};
 
-            float shade;
-            if (matId == ObjMeshParser.MAT_GLOW) {
-                shade = 1.0f;
+            // Transform normal to world space so sunlight & sky reflections follow aircraft pitch/roll/yaw!
+            float wx = normMat.m00() * n[0] + normMat.m10() * n[1] + normMat.m20() * n[2];
+            float wy = normMat.m01() * n[0] + normMat.m11() * n[1] + normMat.m21() * n[2];
+            float wz = normMat.m02() * n[0] + normMat.m12() * n[1] + normMat.m22() * n[2];
+            float wLen = (float) Math.sqrt(wx * wx + wy * wy + wz * wz);
+            if (wLen > 1e-5f) {
+                wx /= wLen;
+                wy /= wLen;
+                wz /= wLen;
+            }
+
+            float r, g, b;
+            if (matId == ObjMeshParser.MAT_GLOW || matId == ObjMeshParser.MAT_HUD) {
+                r = baseR;
+                g = baseG;
+                b = baseB;
             } else {
-                float ndotl = Math.max(0.0f, n[0] * lx + n[1] * ly + n[2] * lz);
-                float hemi = 0.5f + 0.5f * n[1];
-                shade = Math.min(1.0f, 0.48f + 0.34f * ndotl + 0.22f * hemi);
+                float ndotl = Math.max(0.0f, wx * lx + wy * ly + wz * lz);
+                float hemi = 0.5f + 0.5f * wy;
+                float ndoth = Math.max(0.0f, wx * hx + wy * hy + wz * hz);
+                float spec = 0.0f;
+                float diffuse;
+                if (matId == ObjMeshParser.MAT_GLASS) {
+                    // Glossy reflective canopy highlight
+                    float s2 = ndoth * ndoth;
+                    spec = s2 * s2 * s2 * 0.42f;
+                    diffuse = 0.62f + 0.28f * hemi;
+                } else if (matId == ObjMeshParser.MAT_METAL) {
+                    // Brushed gunmetal / titanium specular sheen
+                    float s2 = ndoth * ndoth;
+                    spec = s2 * s2 * 0.24f;
+                    diffuse = 0.52f + 0.30f * ndotl + 0.18f * hemi;
+                } else {
+                    // Satin military airframe paint with subtle sky fill & ground bounce
+                    float s2 = ndoth * ndoth;
+                    spec = s2 * s2 * 0.10f;
+                    diffuse = 0.54f + 0.30f * ndotl + 0.18f * hemi;
+                }
+                r = Math.min(1.0f, baseR * diffuse + spec);
+                g = Math.min(1.0f, baseG * diffuse + spec * 1.02f);
+                b = Math.min(1.0f, baseB * diffuse + spec * 1.06f);
             }
 
             consumer.addVertex(mat, v[0], v[1], v[2])
-                    .setColor(baseR * shade, baseG * shade, baseB * shade, alpha)
+                    .setColor(r, g, b, alpha)
                     .setUv(uv[0], uv[1])
                     .setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(light)

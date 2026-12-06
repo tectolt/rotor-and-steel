@@ -40,8 +40,8 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.18,
-      "offsetZ": 1.25,
+      "offsetY": 1.12,
+      "offsetZ": 1.15,
       "weaponIds": [
         "hydra_70",
         "hellfire_agm114",
@@ -57,7 +57,7 @@
       "role": "GUNNER",
       "offsetX": 0.0,
       "offsetY": 0.72,
-      "offsetZ": 3.25,
+      "offsetZ": 3.18,
       "weaponIds": [
         "chain_gun_30mm",
         "hellfire_agm114"
@@ -78,14 +78,14 @@
     "barrel": "rotorandsteel:models/vehicles/apache_barrel.obj",
     "scale": 1.0,
     "offsetY": 0.0,
-    "rotorPivotY": 2.55,
-    "rotorPivotZ": 0.1,
-    "tailRotorPivotX": 0.24,
-    "tailRotorPivotY": 2.3,
-    "tailRotorPivotZ": -5.52,
-    "turretPivotY": 0.46,
-    "turretPivotZ": 2.52,
-    "barrelPivotY": -0.02,
-    "barrelPivotZ": 0.25
+    "rotorPivotY": 2.52,
+    "rotorPivotZ": 0.15,
+    "tailRotorPivotX": 0.22,
+    "tailRotorPivotY": 2.52,
+    "tailRotorPivotZ": -5.9,
+    "turretPivotY": 0.62,
+    "turretPivotZ": 2.85,
+    "barrelPivotY": -0.1,
+    "barrelPivotZ": 0.22
   }
 }

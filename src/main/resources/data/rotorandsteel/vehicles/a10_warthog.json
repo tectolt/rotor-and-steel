@@ -40,8 +40,8 @@
       "name": "Pilot",
       "role": "PILOT",
       "offsetX": 0.0,
-      "offsetY": 1.08,
-      "offsetZ": 3.48,
+      "offsetY": 1.1,
+      "offsetZ": 3.45,
       "weaponIds": [
         "gau8_avenger",
         "hydra_70",
