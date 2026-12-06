@@ -218,12 +218,12 @@ public class ControlsHelpScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(g, mouseX, mouseY, partialTick);
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(g, mouseX, mouseY, partialTick);
         HudTheme theme = ClientUiConfig.get().hudTheme;
 
         // Main military frame
-        g.fill(boxX, boxY, boxX + boxW, boxY + boxH, 0xE207110B);
+        g.fill(boxX, boxY, boxX + boxW, boxY + boxH, 0xE607110B);
         g.renderOutline(boxX, boxY, boxW, boxH, theme.primary);
 
         // Title bar
@@ -239,31 +239,34 @@ public class ControlsHelpScreen extends Screen {
         for (int i = 0; i < entries.size(); i++) {
             ControlEntry e = entries.get(i);
             int ry = listTop + i * rowH;
-            int rowBg = (i % 2 == 0) ? 0x550C1F14 : 0x3308150D;
+            int rowBg = (i % 2 == 0) ? 0x660C1F14 : 0x4408150D;
             g.fill(boxX + 10, ry, boxX + boxW - 10, ry + rowH - 2, rowBg);
 
-            // Stylized keyboard keycap pill
-            int keyW = Math.max(66, this.font.width(e.keyBadge) + 12);
+            // Stylized keyboard keycap pill with generous width
+            int keyW = Math.max(88, this.font.width(e.keyBadge) + 12);
             int kx = boxX + 14;
             int ky = ry + 3;
-            g.fill(kx, ky, kx + keyW, ky + 15, 0xCC122B1C);
+            g.fill(kx, ky, kx + keyW, ky + 15, 0xDD122B1C);
             g.renderOutline(kx, ky, keyW, 15, theme.primary);
             int kw = this.font.width(e.keyBadge);
             g.drawString(this.font, e.keyBadge, kx + (keyW - kw) / 2, ky + 4, theme.primary, false);
 
             // Action title & concise explanation
-            int textX = boxX + 106;
+            int textX = Math.max(boxX + 114, kx + keyW + 10);
             g.drawString(this.font, e.action, textX, ry + 2, 0xFFEBF7EE, false);
             g.drawString(this.font, e.detail, textX, ry + 12, theme.dim, false);
         }
 
         // Bottom tactical tip callout box
         int tipY = boxY + boxH - 58;
-        g.fill(boxX + 10, tipY, boxX + boxW - 10, tipY + 24, 0x88142818);
+        g.fill(boxX + 10, tipY, boxX + boxW - 10, tipY + 24, 0x99142818);
         g.renderOutline(boxX + 10, tipY, boxW - 20, 24, theme.accent);
         String tip = getQuickTip(activeTab);
         drawWrappedSingleOrTwoLine(g, tip, boxX + 16, tipY + 4, boxW - 32, theme.accent);
+    }
 
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
     }
 

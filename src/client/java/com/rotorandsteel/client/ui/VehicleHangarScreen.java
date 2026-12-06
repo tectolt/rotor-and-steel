@@ -202,8 +202,8 @@ public class VehicleHangarScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(g, mouseX, mouseY, partialTick);
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(g, mouseX, mouseY, partialTick);
 
         HudTheme theme = ClientUiConfig.get().hudTheme;
         int outerX = leftPanelX - 6;
@@ -212,7 +212,7 @@ public class VehicleHangarScreen extends Screen {
         int outerH = leftPanelH + 62;
 
         // Tactical dark military terminal backdrop
-        g.fill(outerX, outerY, outerX + outerW, outerY + outerH, 0xDD08100C);
+        g.fill(outerX, outerY, outerX + outerW, outerY + outerH, 0xE608100C);
         g.renderOutline(outerX, outerY, outerW, outerH, theme.primary);
 
         // Header title (top-right aligned next to filter buttons)
@@ -236,7 +236,7 @@ public class VehicleHangarScreen extends Screen {
             boolean hovered = mouseX >= leftPanelX + 4 && mouseX <= leftPanelX + leftPanelW - 4
                     && mouseY >= ry && mouseY < ry + rowH - 2;
 
-            int rowBg = isSel ? 0xAA163A24 : (hovered ? 0x66122B1B : 0x4406100A);
+            int rowBg = isSel ? 0xBB163A24 : (hovered ? 0x77122B1B : 0x5506100A);
             g.fill(leftPanelX + 4, ry, leftPanelX + leftPanelW - 4, ry + rowH - 2, rowBg);
             if (isSel) {
                 g.renderOutline(leftPanelX + 4, ry, leftPanelW - 8, rowH - 2, theme.primary);
@@ -272,11 +272,14 @@ public class VehicleHangarScreen extends Screen {
             int sw = this.font.width(statusBanner);
             int sx = this.width / 2 - sw / 2;
             int sy = outerY - 14;
-            g.fill(sx - 6, sy - 2, sx + sw + 6, sy + 10, 0xDD0A2012);
+            g.fill(sx - 6, sy - 2, sx + sw + 6, sy + 10, 0xEE0A2012);
             g.renderOutline(sx - 6, sy - 2, sw + 12, 12, theme.primary);
             g.drawString(this.font, statusBanner, sx, sy, theme.primary, false);
         }
+    }
 
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
     }
 

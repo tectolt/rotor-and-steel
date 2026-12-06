@@ -141,12 +141,12 @@ public class VehicleCrewScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(g, mouseX, mouseY, partialTick);
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(g, mouseX, mouseY, partialTick);
         HudTheme theme = ClientUiConfig.get().hudTheme;
         VehicleDefinition def = vehicle.getDefinition();
 
-        g.fill(boxX, boxY, boxX + boxW, boxY + boxH, 0xDD08100C);
+        g.fill(boxX, boxY, boxX + boxW, boxY + boxH, 0xE608100C);
         g.renderOutline(boxX, boxY, boxW, boxH, theme.primary);
 
         // Header
@@ -162,7 +162,10 @@ public class VehicleCrewScreen extends Screen {
         g.drawString(this.font, "CREW SEATS (CLICK TO MOVE)", boxX + 12, boxY + 30, theme.dim, false);
         g.drawString(this.font, "SEAT WEAPONS (CLICK TO EQUIP)", boxX + 196, boxY + 30, theme.dim, false);
         g.fill(boxX + 10, boxY + boxH - 68, boxX + boxW - 10, boxY + boxH - 67, theme.dim);
+    }
 
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
     }
 
