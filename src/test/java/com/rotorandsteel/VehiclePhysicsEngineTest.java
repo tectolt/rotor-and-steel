@@ -111,6 +111,29 @@ class VehiclePhysicsEngineTest {
     }
 
     @Test
+    void planeRemainsCompletelyStillWhenParkedOnGround() {
+        VehicleDefinition a10 = VehicleDataRegistry.getVehicle("a10_warthog").orElseThrow();
+        VehiclePhysicsState s = new VehiclePhysicsState();
+        s.fuel = a10.maxFuel();
+        s.engineOn = true;
+        s.onGround = true;
+        s.pitch = 6.0f;
+        s.roll = -4.0f;
+        s.vx = 0.005;
+
+        for (int t = 0; t < 40; t++) {
+            VehiclePhysicsEngine.step(a10, s, VehicleControlInput.IDLE, false);
+        }
+
+        assertFalse(s.stalling, "Parked plane must never report stall on ground");
+        assertEquals(0.0f, s.pitch, 1e-4f, "Parked plane pitch should settle cleanly to 0 without vibrating");
+        assertEquals(0.0f, s.roll, 1e-4f, "Parked plane roll should settle cleanly to 0");
+        assertEquals(0.0, s.vx, 1e-6);
+        assertEquals(0.0, s.vy, 1e-6);
+        assertEquals(0.0, s.vz, 1e-6);
+    }
+
+    @Test
     void tankDrivesAndSlewsTurretIndependently() {
         VehicleDefinition abrams = VehicleDataRegistry.getVehicle("m1a2_abrams").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();

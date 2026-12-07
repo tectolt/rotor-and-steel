@@ -129,6 +129,8 @@ public class VehicleEntity extends Entity {
     private boolean initializedFromDef = false;
     private int soundTickCounter = 0;
     private boolean wreckDetonatedOnGround = false;
+    private int punchBreakHits = 0;
+    private int punchBreakResetTicks = 0;
 
     // Smooth remote client position interpolation
     private int lerpSteps;
@@ -588,6 +590,12 @@ public class VehicleEntity extends Entity {
         reconcileSeatAssignments();
 
         if (flareCooldown > 0) flareCooldown--;
+        if (punchBreakResetTicks > 0) {
+            punchBreakResetTicks--;
+            if (punchBreakResetTicks == 0) {
+                punchBreakHits = 0;
+            }
+        }
 
         // Gather pilot control input (seat 0)
         Entity pilotEntity = getEntityInSeat(0);
@@ -596,13 +604,16 @@ public class VehicleEntity extends Entity {
                 ? seatInputs.getOrDefault(pilotEntity.getUUID(), VehicleControlInput.IDLE)
                 : VehicleControlInput.IDLE;
 
-        // Sync physics state from entity before stepping
+        // Sync physics state from entity before stepping.
+        // Probe 0.06 blocks below the hitbox so onGround never flips to false on alternating ticks when vy == 0!
         Vec3 curVel = this.getDeltaMovement();
+        boolean grounded = this.onGround()
+                || (curVel.y <= 0.01 && !this.level().noCollision(this, this.getBoundingBox().move(0.0, -0.06, 0.0)));
         physicsState.vx = curVel.x;
         physicsState.vy = curVel.y;
         physicsState.vz = curVel.z;
         physicsState.yaw = this.getYRot();
-        physicsState.onGround = this.onGround();
+        physicsState.onGround = grounded;
         physicsState.fuel = getFuel();
         physicsState.hoverMode = isHoverMode();
         physicsState.landingGear = isLandingGearDown();
@@ -612,12 +623,29 @@ public class VehicleEntity extends Entity {
         VehiclePhysicsEngine.step(def, physicsState, pilotInput, hasPilot);
 
         // Apply movement (server-authoritative — synced smoothly to all clients)
-        Vec3 nextVel = new Vec3(physicsState.vx, physicsState.vy, physicsState.vz);
-        this.setDeltaMovement(nextVel);
-        this.setYRot(physicsState.yaw);
-        this.move(MoverType.SELF, nextVel);
-        if (nextVel.lengthSqr() > 1e-4) {
-            this.hurtMarked = true;
+        boolean parkedStill = grounded
+                && physicsState.vy <= 0.0
+                && Math.abs(physicsState.vx) < 0.002
+                && Math.abs(physicsState.vz) < 0.002;
+        if (parkedStill) {
+            physicsState.vx = 0.0;
+            physicsState.vy = 0.0;
+            physicsState.vz = 0.0;
+            this.setDeltaMovement(Vec3.ZERO);
+            this.setYRot(physicsState.yaw);
+            this.setOnGround(true);
+        } else {
+            Vec3 nextVel = new Vec3(physicsState.vx, physicsState.vy, physicsState.vz);
+            this.setDeltaMovement(nextVel);
+            this.setYRot(physicsState.yaw);
+            // Keep tiny downward contact press when taxiing on ground so vanilla onGround stays solidly true
+            Vec3 moveVec = (grounded && physicsState.vy == 0.0)
+                    ? new Vec3(physicsState.vx, -0.02, physicsState.vz)
+                    : nextVel;
+            this.move(MoverType.SELF, moveVec);
+            if (nextVel.lengthSqr() > 1e-4) {
+                this.hurtMarked = true;
+            }
         }
 
         // High-speed crash damage for aircraft
@@ -1068,6 +1096,7 @@ public class VehicleEntity extends Entity {
                         return InteractionResult.FAIL;
                     }
                     ItemStack packed = VehicleSpawnItem.createPackedStack(
+                            getVehicleId(),
                             ModItems.getVehicleSpawnItem(getVehicleId()),
                             getVehicleHealth(),
                             getFuel());
@@ -1166,6 +1195,12 @@ public class VehicleEntity extends Entity {
 
     // --- Damage & Destruction ---
     @Override
+    public boolean displayFireAnimation() {
+        // Disable Minecraft's default oversized 2D fire overlay over vehicles
+        return false;
+    }
+
+    @Override
     public boolean hurt(DamageSource source, float amount) {
         if (this.isInvulnerableTo(source) || this.level().isClientSide() || this.isRemoved() || isDestroyed()) {
             return false;
@@ -1176,6 +1211,29 @@ public class VehicleEntity extends Entity {
         }
 
         VehicleDefinition def = getDefinition();
+
+        // Direct player punch breaks & drops the vehicle item cleanly (like boats/minecarts & MCHeli!)
+        if (source.isDirect() && source.getDirectEntity() instanceof Player attacker) {
+            boolean creative = attacker.getAbilities().instabuild;
+            ItemStack held = attacker.getMainHandItem();
+            int hitWeight = (held.getItem() instanceof WrenchItem) ? 2 : 1;
+            this.punchBreakHits += hitWeight;
+            this.punchBreakResetTicks = 45;
+
+            if (creative || this.punchBreakHits >= 3) {
+                breakAndDropVehicleItem(def);
+                return true;
+            }
+
+            this.level().playSound(null, getX(), getY(), getZ(),
+                    SoundEvents.IRON_GOLEM_HURT, SoundSource.PLAYERS, 0.75f, 1.15f);
+            attacker.displayClientMessage(
+                    Component.literal(String.format("Punch again to break %s (%d/3)", def.displayName(), this.punchBreakHits))
+                            .withStyle(ChatFormatting.YELLOW),
+                    true);
+            return true;
+        }
+
         float armorMitigation = 1.0f - (def.armor() / (def.armor() + 25.0f));
         float actualDamage = Math.max(1.0f, amount * armorMitigation);
         float newHp = getVehicleHealth() - actualDamage;
@@ -1188,6 +1246,22 @@ public class VehicleEntity extends Entity {
             destroyVehicle();
         }
         return true;
+    }
+
+    private void breakAndDropVehicleItem(VehicleDefinition def) {
+        this.ejectPassengers();
+        ItemStack dropped = VehicleSpawnItem.createPackedStack(
+                getVehicleId(),
+                ModItems.getVehicleSpawnItem(getVehicleId()),
+                getVehicleHealth(),
+                getFuel());
+        this.spawnAtLocation(dropped);
+        if (this.level() instanceof ServerLevel sl) {
+            sl.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 1.0, getZ(), 12, 0.8, 0.5, 0.8, 0.04);
+        }
+        this.level().playSound(null, getX(), getY(), getZ(),
+                SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.8f, 1.25f);
+        this.discard();
     }
 
     private void destroyVehicle() {

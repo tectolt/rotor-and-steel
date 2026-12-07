@@ -282,8 +282,18 @@ public final class VehiclePhysicsEngine {
 
         if (s.onGround && s.vy < 0) {
             s.vy = 0;
-            if (s.pitch > 0) s.pitch *= 0.7f;
+            if (!hasPilot || speed < 0.30) {
+                s.pitch *= 0.6f;
+                if (Math.abs(s.pitch) < 0.08f) s.pitch = 0.0f;
+            } else if (s.pitch > 0) {
+                s.pitch *= 0.7f;
+            }
             s.roll *= 0.6f;
+            if (Math.abs(s.roll) < 0.08f) s.roll = 0.0f;
+            if (s.throttle < 0.05f && s.horizontalSpeed() < 0.015) {
+                s.vx = 0.0;
+                s.vz = 0.0;
+            }
         }
 
         s.turretYaw = s.yaw;

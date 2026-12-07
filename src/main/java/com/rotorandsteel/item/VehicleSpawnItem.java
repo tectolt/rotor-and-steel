@@ -46,8 +46,15 @@ public class VehicleSpawnItem extends Item {
     }
 
     public static ItemStack createPackedStack(Item item, float health, float fuel) {
+        return createPackedStack(null, item, health, fuel);
+    }
+
+    public static ItemStack createPackedStack(String vehicleId, Item item, float health, float fuel) {
         ItemStack stack = new ItemStack(item);
         CompoundTag tag = new CompoundTag();
+        if (vehicleId != null && !vehicleId.isBlank()) {
+            tag.putString("VehicleId", vehicleId);
+        }
         tag.putFloat("SavedHealth", health);
         tag.putFloat("SavedFuel", fuel);
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
