@@ -67,16 +67,17 @@ public final class ObjModelLoader implements SimpleSynchronousResourceReloadList
                 emitMaterialPass(poseStack, glowVc, ObjMeshParser.MAT_GLOW, 0xFFFFFF, true, 1.0f, 1.0f, FULL_BRIGHT);
             }
 
-            // Pass 3: Subtle translucent emerald HUD combiner glass inside the cockpit (always visible in 1st-person!)
-            if (hasMaterial(ObjMeshParser.MAT_HUD)) {
-                VertexConsumer hudVc = buffer.getBuffer(RenderType.entityTranslucent(hullTexture));
-                emitMaterialPass(poseStack, hudVc, ObjMeshParser.MAT_HUD, 0xFFFFFF, true, 1.0f, 0.42f, FULL_BRIGHT);
+            // Pass 3: 3D cockpit HUD combiner reticle (hidden in 1st-person since the crisp 2D tactical HUD is active,
+            // and alpha-cutout in 3rd-person so you see 100% cleanly through the glass!)
+            if (!hideGlassInFirstPerson && hasMaterial(ObjMeshParser.MAT_HUD)) {
+                VertexConsumer hudVc = buffer.getBuffer(RenderType.entityCutoutNoCull(hullTexture));
+                emitMaterialPass(poseStack, hudVc, ObjMeshParser.MAT_HUD, 0xFFFFFF, true, 1.0f, 1.0f, FULL_BRIGHT);
             }
 
             // Pass 4: Sleek glossy reflective tinted canopy glass (auto-hidden when seated inside in 1st-person!)
             if (!hideGlassInFirstPerson && hasMaterial(ObjMeshParser.MAT_GLASS)) {
                 VertexConsumer glassVc = buffer.getBuffer(RenderType.entityTranslucent(glassTexture));
-                emitMaterialPass(poseStack, glassVc, ObjMeshParser.MAT_GLASS, 0xFFFFFF, true, damageShade, 0.44f, packedLight);
+                emitMaterialPass(poseStack, glassVc, ObjMeshParser.MAT_GLASS, 0xFFFFFF, true, damageShade, 0.42f, packedLight);
             }
         }
 

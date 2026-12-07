@@ -1,0 +1,95 @@
+{
+  "engine.heli_rotor": {
+    "subtitle": "subtitles.rotorandsteel.engine.heli_rotor",
+    "sounds": [
+      {
+        "name": "rotorandsteel:engine_heli_rotor",
+        "stream": false
+      }
+    ]
+  },
+  "engine.jet_turbine": {
+    "subtitle": "subtitles.rotorandsteel.engine.jet_turbine",
+    "sounds": [
+      {
+        "name": "rotorandsteel:engine_jet_turbine",
+        "stream": false
+      }
+    ]
+  },
+  "engine.tank_diesel": {
+    "subtitle": "subtitles.rotorandsteel.engine.tank_diesel",
+    "sounds": [
+      {
+        "name": "rotorandsteel:engine_tank_diesel",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.gau8_brrrt": {
+    "subtitle": "subtitles.rotorandsteel.weapon.gau8_brrrt",
+    "sounds": [
+      "rotorandsteel:weapon_gau8_brrrt"
+    ]
+  },
+  "weapon.vulcan_20mm": {
+    "subtitle": "subtitles.rotorandsteel.weapon.vulcan_20mm",
+    "sounds": [
+      "rotorandsteel:weapon_vulcan_20mm"
+    ]
+  },
+  "weapon.chaingun_30mm": {
+    "subtitle": "subtitles.rotorandsteel.weapon.chaingun_30mm",
+    "sounds": [
+      "rotorandsteel:weapon_chaingun_30mm"
+    ]
+  },
+  "weapon.minigun_762": {
+    "subtitle": "subtitles.rotorandsteel.weapon.minigun_762",
+    "sounds": [
+      "rotorandsteel:weapon_minigun_762"
+    ]
+  },
+  "weapon.heavy_mg_50cal": {
+    "subtitle": "subtitles.rotorandsteel.weapon.heavy_mg_50cal",
+    "sounds": [
+      "rotorandsteel:weapon_heavy_mg_50cal"
+    ]
+  },
+  "weapon.cannon_120mm": {
+    "subtitle": "subtitles.rotorandsteel.weapon.cannon_120mm",
+    "sounds": [
+      "rotorandsteel:weapon_cannon_120mm"
+    ]
+  },
+  "weapon.rocket_launch": {
+    "subtitle": "subtitles.rotorandsteel.weapon.rocket_launch",
+    "sounds": [
+      "rotorandsteel:weapon_rocket_launch"
+    ]
+  },
+  "weapon.missile_launch": {
+    "subtitle": "subtitles.rotorandsteel.weapon.missile_launch",
+    "sounds": [
+      "rotorandsteel:weapon_missile_launch"
+    ]
+  },
+  "weapon.bomb_release": {
+    "subtitle": "subtitles.rotorandsteel.weapon.bomb_release",
+    "sounds": [
+      "rotorandsteel:weapon_bomb_release"
+    ]
+  },
+  "weapon.flare_pop": {
+    "subtitle": "subtitles.rotorandsteel.weapon.flare_pop",
+    "sounds": [
+      "rotorandsteel:weapon_flare_pop"
+    ]
+  },
+  "ui.lock_tone": {
+    "subtitle": "subtitles.rotorandsteel.ui.lock_tone",
+    "sounds": [
+      "rotorandsteel:ui_lock_tone"
+    ]
+  }
+}

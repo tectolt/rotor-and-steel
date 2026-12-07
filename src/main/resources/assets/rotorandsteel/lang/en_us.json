@@ -33,5 +33,20 @@
   "key.rotorandsteel.controls_help": "Open Flight & Controls Guide",
 
   "gamerule.vehicleExplosionBlockDamage": "Vehicle Explosions Destroy Blocks",
-  "gamerule.vehicleExplosionBlockDamage.description": "Whether missiles, bombs, rockets, tank shells, and crashing vehicles carve craters and destroy blocks."
+  "gamerule.vehicleExplosionBlockDamage.description": "Whether missiles, bombs, rockets, tank shells, and crashing vehicles carve craters and destroy blocks.",
+
+  "subtitles.rotorandsteel.engine.heli_rotor": "Helicopter rotors thrumming",
+  "subtitles.rotorandsteel.engine.jet_turbine": "Jet engine roaring",
+  "subtitles.rotorandsteel.engine.tank_diesel": "Tank engine rumbling",
+  "subtitles.rotorandsteel.weapon.gau8_brrrt": "GAU-8 rotary cannon fires",
+  "subtitles.rotorandsteel.weapon.vulcan_20mm": "Vulcan 20mm fires",
+  "subtitles.rotorandsteel.weapon.chaingun_30mm": "30mm chain gun fires",
+  "subtitles.rotorandsteel.weapon.minigun_762": "Minigun fires",
+  "subtitles.rotorandsteel.weapon.heavy_mg_50cal": ".50 cal heavy MG fires",
+  "subtitles.rotorandsteel.weapon.cannon_120mm": "120mm tank cannon fires",
+  "subtitles.rotorandsteel.weapon.rocket_launch": "Rocket launches",
+  "subtitles.rotorandsteel.weapon.missile_launch": "Missile launches",
+  "subtitles.rotorandsteel.weapon.bomb_release": "Bomb released",
+  "subtitles.rotorandsteel.weapon.flare_pop": "Countermeasure flares deployed",
+  "subtitles.rotorandsteel.ui.lock_tone": "Radar target lock tone"
 }

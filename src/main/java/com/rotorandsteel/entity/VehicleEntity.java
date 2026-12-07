@@ -424,7 +424,7 @@ public class VehicleEntity extends Entity {
         }
 
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
-                SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.NEUTRAL, 1.2f, 1.6f);
+                com.rotorandsteel.registry.ModSounds.WEAPON_FLARE_POP, SoundSource.NEUTRAL, 1.1f, 0.95f + this.random.nextFloat() * 0.12f);
     }
 
     // --- Main Tick Loop ---
@@ -666,26 +666,7 @@ public class VehicleEntity extends Entity {
 
         // Tick weapons, lock-on targeting, and firing for every occupied seat
         tickWeaponsAndTargeting(def);
-
-        // Ambient rotor / engine sound pulse (supports custom resource pack engineSound overrides)
-        soundTickCounter++;
-        if (isEngineOn() && getFuel() > 0) {
-            SoundEvent customEngine = (def.engineSound() != null && !def.engineSound().isBlank())
-                    ? BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.tryParse(def.engineSound())).orElse(null)
-                    : null;
-            if (def.category() == VehicleCategory.HELICOPTER && getRotorSpeed() > 0.3f && soundTickCounter % 8 == 0) {
-                SoundEvent snd = customEngine != null ? customEngine : SoundEvents.ELYTRA_FLYING;
-                this.level().playSound(null, getX(), getY(), getZ(),
-                        snd, SoundSource.NEUTRAL, 0.35f * getRotorSpeed(), 0.55f + 0.3f * getRotorSpeed());
-            } else if (def.category() == VehicleCategory.PLANE && getThrottle() > 0.25f && soundTickCounter % 12 == 0) {
-                SoundEvent snd = customEngine != null ? customEngine : SoundEvents.FIREWORK_ROCKET_LAUNCH;
-                this.level().playSound(null, getX(), getY(), getZ(),
-                        snd, SoundSource.NEUTRAL, 0.2f * getThrottle(), 0.4f + 0.4f * getThrottle());
-            } else if (customEngine != null && def.category() == VehicleCategory.TANK && getThrottle() > 0.1f && soundTickCounter % 12 == 0) {
-                this.level().playSound(null, getX(), getY(), getZ(),
-                        customEngine, SoundSource.NEUTRAL, 0.3f, 0.7f + 0.2f * getThrottle());
-            }
-        }
+        // Continuous looping engine audio is handled smoothly client-side by VehicleSoundManager.
     }
 
     private void tickDestroyedWreck(VehicleDefinition def) {
@@ -852,13 +833,13 @@ public class VehicleEntity extends Entity {
             this.entityData.set(DATA_LOCKED_TARGET, lockCandidateId);
             this.entityData.set(DATA_LOCK_PROGRESS, progress);
 
-            // Radar beep sound cues
+            // Authentic military radar lock-on tone cues
             if (lockTicks == weapon.lockTimeTicks()) {
                 this.level().playSound(null, getX(), getY(), getZ(),
-                        SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.8f);
+                        com.rotorandsteel.registry.ModSounds.UI_LOCK_TONE, SoundSource.PLAYERS, 0.85f, 1.45f);
             } else if (lockTicks % 6 == 0) {
                 this.level().playSound(null, getX(), getY(), getZ(),
-                        SoundEvents.NOTE_BLOCK_PLING.value(), SoundSource.PLAYERS, 0.45f, 1.1f + progress * 0.7f);
+                        com.rotorandsteel.registry.ModSounds.UI_LOCK_TONE, SoundSource.PLAYERS, 0.45f, 0.85f + progress * 0.45f);
             }
         } else {
             lockCandidateId = -1;
@@ -922,12 +903,12 @@ public class VehicleEntity extends Entity {
             sl.sendParticles(ParticleTypes.SMOKE, spawnPos.x, spawnPos.y, spawnPos.z, 2, 0.1, 0.1, 0.1, 0.02);
         }
 
-        // Play configured sound
+        // Play configured authentic military weapon sound at natural acoustic pitch
         SoundEvent sound = BuiltInRegistries.SOUND_EVENT.getOptional(ResourceLocation.tryParse(weapon.soundId()))
-                .orElse(SoundEvents.FIREWORK_ROCKET_LAUNCH);
-        float pitch = weapon.type() == WeaponType.CANNON ? 0.65f
-                : weapon.type() == WeaponType.MACHINE_GUN ? 1.55f : 1.0f;
-        this.level().playSound(null, spawnPos.x, spawnPos.y, spawnPos.z, sound, SoundSource.PLAYERS, 1.3f, pitch);
+                .orElse(com.rotorandsteel.registry.ModSounds.WEAPON_ROCKET_LAUNCH);
+        float pitch = 0.95f + this.random.nextFloat() * 0.10f;
+        float vol = weapon.type() == WeaponType.CANNON ? 1.8f : 1.15f;
+        this.level().playSound(null, spawnPos.x, spawnPos.y, spawnPos.z, sound, SoundSource.PLAYERS, vol, pitch);
     }
 
     private void syncWeaponHudData(VehicleDefinition def) {

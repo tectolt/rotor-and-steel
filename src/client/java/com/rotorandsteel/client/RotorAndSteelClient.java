@@ -38,6 +38,7 @@ public class RotorAndSteelClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.FLARE, FlareEntityRenderer::new);
 
         ClientTickEvents.END_CLIENT_TICK.register(VehicleInputHandler::onClientTick);
+        ClientTickEvents.END_CLIENT_TICK.register(com.rotorandsteel.client.sound.VehicleSoundManager::onClientTick);
         HudRenderCallback.EVENT.register(VehicleHudOverlay::render);
 
         ClientPlayNetworking.registerGlobalReceiver(SyncDefinitionsPayload.TYPE, (payload, context) ->

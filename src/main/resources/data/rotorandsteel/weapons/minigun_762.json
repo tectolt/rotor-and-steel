@@ -24,5 +24,5 @@
   "muzzleOffsetY": 1.1,
   "muzzleOffsetZ": 0.6,
   "tracerColor": 16770144,
-  "soundId": "minecraft:block.dispenser.launch"
+  "soundId": "rotorandsteel:weapon.minigun_762"
 }

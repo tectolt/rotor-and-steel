@@ -124,4 +124,32 @@ class CustomPackAndObjTest {
         assertEquals(0.80f, mesh.uvs().get(0)[1], 1e-4f);
         assertEquals(0.20f, mesh.uvs().get(1)[1], 1e-4f);
     }
+
+    @Test
+    void allCustomSoundsAndWeaponSoundIdsExist() throws Exception {
+        Path soundsJsonPath = Path.of("src/main/resources/assets/rotorandsteel/sounds.json");
+        assertTrue(Files.exists(soundsJsonPath), "sounds.json must exist");
+        String soundsJson = Files.readString(soundsJsonPath);
+
+        Path soundsDir = Path.of("src/main/resources/assets/rotorandsteel/sounds");
+        String[] expectedOggs = {
+                "engine_heli_rotor.ogg", "engine_jet_turbine.ogg", "engine_tank_diesel.ogg",
+                "weapon_gau8_brrrt.ogg", "weapon_vulcan_20mm.ogg", "weapon_chaingun_30mm.ogg",
+                "weapon_minigun_762.ogg", "weapon_heavy_mg_50cal.ogg", "weapon_cannon_120mm.ogg",
+                "weapon_rocket_launch.ogg", "weapon_missile_launch.ogg", "weapon_bomb_release.ogg",
+                "weapon_flare_pop.ogg", "ui_lock_tone.ogg"
+        };
+        for (String ogg : expectedOggs) {
+            Path p = soundsDir.resolve(ogg);
+            assertTrue(Files.exists(p) && Files.size(p) > 500, "Valid Ogg audio asset missing: " + p);
+        }
+
+        VehicleDataRegistry.clear();
+        VehicleDataRegistry.loadBundledDefaults();
+        for (WeaponDefinition w : VehicleDataRegistry.allWeapons()) {
+            assertTrue(w.soundId().startsWith("rotorandsteel:"), w.id() + " should use custom rotorandsteel sound");
+            String key = w.soundId().substring("rotorandsteel:".length());
+            assertTrue(soundsJson.contains("\"" + key + "\""), "sounds.json missing entry for " + w.soundId());
+        }
+    }
 }

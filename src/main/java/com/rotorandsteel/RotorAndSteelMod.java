@@ -51,9 +51,10 @@ public class RotorAndSteelMod implements ModInitializer {
             LOGGER.info("Registered built-in resource/data pack 'cold_war_pack' (success={}).", ok);
         });
 
-        // Register Entities, Items, Creative Tab, and Networking
+        // Register Entities, Items, Sounds, Creative Tab, and Networking
         ModEntities.register();
         ModItems.register();
+        com.rotorandsteel.registry.ModSounds.register();
         RotorAndSteelNetworking.registerPayloadsAndServerReceivers();
 
         // Register datapack reload listener for custom JSON vehicle & weapon packs

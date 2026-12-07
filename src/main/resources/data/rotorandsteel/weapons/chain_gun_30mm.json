@@ -24,5 +24,5 @@
   "muzzleOffsetY": 0.4,
   "muzzleOffsetZ": 3.4,
   "tracerColor": 16760608,
-  "soundId": "minecraft:entity.blaze.shoot"
+  "soundId": "rotorandsteel:weapon.chaingun_30mm"
 }
