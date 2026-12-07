@@ -12,9 +12,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.GameRules;
@@ -39,17 +36,6 @@ public class RotorAndSteelMod implements ModInitializer {
 
         // Load bundled JSON vehicle & weapon definitions immediately so creative tabs/tooltips work
         VehicleDataRegistry.loadBundledDefaults();
-
-        // Register built-in Cold War Pack (Mi-24V Hind OBJ + camo skin + JSON data) enabled by default!
-        FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container -> {
-            boolean ok = ResourceManagerHelper.registerBuiltinResourcePack(
-                    id("cold_war_pack"),
-                    container,
-                    Component.literal("Rotor & Steel: Cold War Pack"),
-                    ResourcePackActivationType.DEFAULT_ENABLED
-            );
-            LOGGER.info("Registered built-in resource/data pack 'cold_war_pack' (success={}).", ok);
-        });
 
         // Register Entities, Items, Sounds, Creative Tab, and Networking
         ModEntities.register();

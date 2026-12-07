@@ -16,47 +16,75 @@ import static org.junit.jupiter.api.Assertions.*;
 class CustomPackAndObjTest {
 
     @Test
-    void parsesExampleMi24HindCustomVehicleAndWeaponPack() throws Exception {
-        Path packRoot = Path.of("examples/mi24-hind-custom-pack");
-        assertTrue(Files.exists(packRoot.resolve("pack.mcmeta")));
+    void parsesCustomPackVehicleAndWeaponJsonDefinitions() {
+        String weaponJson = """
+                {
+                  "id": "custom_rocket",
+                  "displayName": "Custom Rocket",
+                  "type": "ROCKET",
+                  "damage": 20.0,
+                  "explosionPower": 3.0,
+                  "breakBlocks": true,
+                  "magazineSize": 16
+                }
+                """;
+        WeaponDefinition w = VehicleDataRegistry.parseWeapon(weaponJson);
+        assertEquals("custom_rocket", w.id());
+        assertEquals(16, w.magazineSize());
+        assertTrue(w.breakBlocks());
 
-        String weaponJson = Files.readString(packRoot.resolve("data/hind_pack/weapons/s8_rocket.json"));
-        WeaponDefinition s8 = VehicleDataRegistry.parseWeapon(weaponJson);
-        assertEquals("s8_rocket", s8.id());
-        assertEquals(20, s8.magazineSize());
-
-        String vehicleJson = Files.readString(packRoot.resolve("data/hind_pack/vehicles/mi24_hind.json"));
-        VehicleDefinition hind = VehicleDataRegistry.parseVehicle(vehicleJson);
-        assertEquals("mi24_hind", hind.id());
-        assertEquals("Cold War Pack", hind.packName());
-        assertFalse(hind.isBuiltIn());
-        assertTrue(hind.hasCustomTexture());
-        assertTrue(hind.hasCustomObj());
-        assertEquals("hind_pack:textures/vehicles/mi24_hind.png", hind.texture());
-        assertNotNull(hind.objParts());
-        assertTrue(hind.objParts().hasBody());
-        assertTrue(hind.objParts().hasMainRotor());
-        assertTrue(hind.objParts().hasTailRotor());
-        assertEquals(4, hind.getMaxPassengers());
+        String vehicleJson = """
+                {
+                  "id": "custom_gunship",
+                  "displayName": "Custom Gunship",
+                  "category": "HELICOPTER",
+                  "packName": "Community Pack",
+                  "texture": "my_pack:textures/vehicles/custom_gunship.png",
+                  "objParts": {
+                    "body": "my_pack:models/vehicles/custom_body.obj",
+                    "mainRotor": "my_pack:models/vehicles/custom_rotor.obj"
+                  }
+                }
+                """;
+        VehicleDefinition v = VehicleDataRegistry.parseVehicle(vehicleJson);
+        assertEquals("custom_gunship", v.id());
+        assertEquals("Community Pack", v.packName());
+        assertFalse(v.isBuiltIn());
+        assertTrue(v.hasCustomTexture());
+        assertTrue(v.hasCustomObj());
+        assertTrue(v.objParts().hasBody());
+        assertTrue(v.objParts().hasMainRotor());
     }
 
     @Test
-    void parsesExampleMi24ObjMeshesWithUvsAndSmoothNormals() throws Exception {
-        Path bodyPath = Path.of("examples/mi24-hind-custom-pack/assets/hind_pack/models/vehicles/mi24_hind_body.obj");
-        try (BufferedReader br = Files.newBufferedReader(bodyPath)) {
-            ObjMeshParser.ParsedObjMesh mesh = ObjMeshParser.parse(br);
-            assertFalse(mesh.vertices().isEmpty());
-            assertTrue(mesh.hasUvs(), "Mi-24V OBJ must include vt texture coordinates");
-            assertTrue(mesh.triangles().size() >= 1000, "Upgraded high-poly Mi-24V mesh must have >= 1000 triangles");
-            assertFalse(mesh.normals().isEmpty(), "Mi-24V mesh must have vertex normals");
-            boolean hasGlass = false, hasHull = false, hasGlow = false;
-            for (int m : mesh.triangleMaterials()) {
-                if (m == ObjMeshParser.MAT_GLASS) hasGlass = true;
-                if (m == ObjMeshParser.MAT_HULL) hasHull = true;
-                if (m == ObjMeshParser.MAT_GLOW) hasGlow = true;
-            }
-            assertTrue(hasHull && hasGlass && hasGlow, "Mi-24V Hind should include hull, canopy glass, and cockpit glow materials");
-        }
+    void objParserParsesAllMaterialGroups() throws Exception {
+        String obj = """
+                v 0 0 0
+                v 1 0 0
+                v 0 1 0
+                vt 0 0
+                vt 1 0
+                vt 0 1
+                usemtl hull
+                f 1/1 2/2 3/3
+                usemtl metal
+                f 1/1 2/2 3/3
+                usemtl glass
+                f 1/1 2/2 3/3
+                usemtl glow
+                f 1/1 2/2 3/3
+                usemtl hud
+                f 1/1 2/2 3/3
+                """;
+        ObjMeshParser.ParsedObjMesh mesh = ObjMeshParser.parse(new BufferedReader(new StringReader(obj)));
+        assertEquals(5, mesh.triangles().size());
+        assertArrayEquals(new int[]{
+                ObjMeshParser.MAT_HULL,
+                ObjMeshParser.MAT_METAL,
+                ObjMeshParser.MAT_GLASS,
+                ObjMeshParser.MAT_GLOW,
+                ObjMeshParser.MAT_HUD
+        }, mesh.triangleMaterials());
     }
 
     @Test
