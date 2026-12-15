@@ -32,7 +32,7 @@ public class RotorAndSteelMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Initializing Rotor & Steel MCHeli-style Tactical Vehicle Mod...");
+        LOGGER.info("Initializing Rotor & Steel Tactical Vehicle Mod...");
 
         // Load bundled JSON vehicle & weapon definitions immediately so creative tabs/tooltips work
         VehicleDataRegistry.loadBundledDefaults();

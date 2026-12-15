@@ -1,8 +1,6 @@
 # Creating Custom Resource Packs & Vehicle Packs for Rotor & Steel
 
-**Rotor & Steel** supports MCHeli-style expansion packs using standard Minecraft **Data Packs** (stats, weapons, seats) + **Resource Packs** (custom `.png` skins, UV-mapped Wavefront `.obj` 3D models, articulated spinning rotors & turrets, and custom sound events).
-
-See the complete working example included at [`examples/mi24-hind-custom-pack/`](examples/mi24-hind-custom-pack/).
+**Rotor & Steel** supports modular expansion packs using standard Minecraft **Data Packs** (stats, weapons, seats) + **Resource Packs** (custom `.png` skins, UV-mapped Wavefront `.obj` 3D models, articulated spinning rotors & turrets, and custom sound events).
 
 ---
 
@@ -17,10 +15,10 @@ my-skin-pack/
     └── my_pack/
         └── textures/
             └── vehicles/
-                └── desert_apache.png
+                └── desert_kestrel.png
 ```
 
-Then reference `"texture": "my_pack:textures/vehicles/desert_apache.png"` in your vehicle JSON.
+Then reference `"texture": "my_pack:textures/vehicles/desert_kestrel.png"` in your vehicle JSON.
 
 ---
 
@@ -34,11 +32,11 @@ You have two options:
 ```json
 {
   "id": "my_jet",
-  "displayName": "Su-27 Flanker",
+  "displayName": "JX-27 Raptor",
   "category": "PLANE",
   "packName": "Custom Jet Pack",
-  "objModel": "my_pack:models/vehicles/su27.obj",
-  "texture": "my_pack:textures/vehicles/su27.png"
+  "objModel": "my_pack:models/vehicles/jx27.obj",
+  "texture": "my_pack:textures/vehicles/jx27.png"
 }
 ```
 
@@ -46,11 +44,11 @@ You have two options:
 Split spinning rotors or slewing turrets/barrels into separate `.obj` files centered at `(0, 0, 0)` around their rotation pivot:
 
 ```json
-"texture": "hind_pack:textures/vehicles/mi24_hind.png",
+"texture": "my_pack:textures/vehicles/custom_heli.png",
 "objParts": {
-  "body": "hind_pack:models/vehicles/mi24_hind_body.obj",
-  "mainRotor": "hind_pack:models/vehicles/mi24_hind_rotor.obj",
-  "tailRotor": "hind_pack:models/vehicles/mi24_hind_tail_rotor.obj",
+  "body": "my_pack:models/vehicles/custom_heli_body.obj",
+  "mainRotor": "my_pack:models/vehicles/custom_heli_rotor.obj",
+  "tailRotor": "my_pack:models/vehicles/custom_heli_tail_rotor.obj",
   "turret": "",
   "barrel": "",
   "scale": 1.0,

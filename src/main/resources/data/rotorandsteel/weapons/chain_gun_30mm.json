@@ -1,6 +1,6 @@
 {
   "id": "chain_gun_30mm",
-  "displayName": "M230 30mm Chain Gun",
+  "displayName": "30mm Chin Autocannon",
   "type": "MACHINE_GUN",
   "damage": 10.0,
   "explosionPower": 1.2,

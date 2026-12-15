@@ -1,0 +1,42 @@
+Rotor & Steel — Legal Notices, Asset Provenance, and Attributions
+==================================================================
+
+Copyright (c) 2026 Rotor & Steel Contributors
+
+1. Source Code & Assets License
+-------------------------------
+Unless otherwise noted, all source code, data definitions, 3D Wavefront (.obj)
+models, textures (.png), and synthesized audio files (.ogg) included in this
+repository are original works created for Rotor & Steel and are distributed
+under the MIT License (see LICENSE).
+
+2. Minecraft / Mojang Non-Affiliation Disclaimer
+------------------------------------------------
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG
+OR MICROSOFT.
+
+This project builds against Minecraft 1.21.1 using Mojang's official mappings
+solely for mod development in accordance with the Minecraft EULA and Mojang
+mappings license. No Minecraft game assets, decompiled source code, or raw
+mapping files are redistributed in this repository or its release artifacts.
+
+3. Trademarks & Fictional Designations
+--------------------------------------
+All user-facing vehicle and weapon designations in Rotor & Steel are fictional
+for gameplay purposes. Internal resource identifiers (e.g. `ah64_apache`) are
+retained strictly for world save and custom data-pack backwards compatibility.
+
+4. Third-Party Dependencies
+---------------------------
+- Fabric Loader (net.fabricmc:fabric-loader) — Apache License 2.0
+- Fabric API (net.fabricmc.fabric-api:fabric-api) — Apache License 2.0
+- Fabric Loom (fabric-loom, build-time only) — MIT License
+- Gradle Wrapper — Apache License 2.0
+- JUnit Jupiter / Platform (test-only, not bundled) — Eclipse Public License 2.0
+
+5. Privacy & Data Handling
+--------------------------
+Rotor & Steel performs no telemetry, analytics, or outbound network requests.
+Client UI preferences are stored locally in `config/rotorandsteel-client.json`.
+Player UUIDs are used strictly in-memory/NBT for multiplayer seat input and
+projectile ownership tracking.

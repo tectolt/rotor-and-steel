@@ -18,7 +18,7 @@ import net.minecraft.util.Mth;
 import java.util.Optional;
 
 /**
- * MCHeli-grade high-poly articulated 3D renderer for Rotor & Steel.
+ * High-poly articulated 3D renderer for Rotor & Steel.
  * Renders smooth-shaded multi-part Wavefront .obj models with 512x512 UV military liveries,
  * depth-tested opaque cutouts, translucent reflective canopy glass (auto-hidden in 1st-person
  * cockpit view for crystal-clear pilot visibility!), spinning rotors + circular motion blur discs,

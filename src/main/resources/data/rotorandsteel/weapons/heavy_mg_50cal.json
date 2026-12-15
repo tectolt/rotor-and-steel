@@ -1,6 +1,6 @@
 {
   "id": "heavy_mg_50cal",
-  "displayName": "M2HB .50 Cal MG",
+  "displayName": ".50 Cal Heavy MG",
   "type": "MACHINE_GUN",
   "damage": 8.5,
   "explosionPower": 0.0,

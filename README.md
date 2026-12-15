@@ -1,6 +1,6 @@
 # Rotor & Steel — Tactical Combined-Arms Vehicle Mod for Minecraft 1.21.1 (Fabric)
 
-**Rotor & Steel** is an MCHeli-inspired combat vehicle mod for **Minecraft 1.21.1 (Fabric)**: pilot attack & transport helicopters, fly fighter jets and close-air-support planes, drive main battle tanks with independent slewing turrets, defend bases with anti-air emplacements, browse packs in an interactive Tactical Hangar UI, and expand the game with custom JSON + Wavefront `.obj` + PNG resource packs.
+**Rotor & Steel** is a tactical combat vehicle mod for **Minecraft 1.21.1 (Fabric)**: pilot attack & transport helicopters, fly fighter jets and close-air-support planes, drive main battle tanks with independent slewing turrets, defend bases with anti-air emplacements, browse packs in an interactive Tactical Hangar UI, and expand the game with custom JSON + Wavefront `.obj` + PNG resource packs.
 
 ---
 
@@ -8,12 +8,12 @@
 
 | Vehicle | ID | Category | Seats | Armament |
 |---|---|---|---|---|
-| **AH-64 Apache** | `ah64_apache` | Helicopter | 2 (Pilot + Chin Gunner) | M230 30mm Chain Gun, Hydra-70 Rockets, AGM-114 Hellfire Lock-On Missiles, 16 Flares |
-| **UH-60 Black Hawk** | `uh60_blackhawk` | Helicopter | 4 (Pilot, Co-Pilot, L/R Door Gunners) | Hydra-70 Rockets, Dual M134 7.62mm Miniguns, 20 Flares |
-| **F-16 Fighting Falcon** | `f16_falcon` | Plane / Jet | 1 (Pilot) | M61 Vulcan 20mm, AIM-9X Sidewinder Lock-On AAM, Mk-82 500lb Bombs, 24 Flares |
-| **A-10 Thunderbolt II** | `a10_warthog` | Plane / CAS | 1 (Pilot) | GAU-8/A Avenger 30mm, Hydra-70 Rockets, AGM-114 Hellfire, Mk-82 Bombs, 24 Flares |
-| **M1A2 Abrams MBT** | `m1a2_abrams` | Tank | 2 (Driver/Main Gunner + Commander MG) | M256 120mm Cannon, M2HB .50 Cal MG, 8 Smoke/Flares |
-| **M163 Vulcan AA Turret** | `m163_vulcan` | Static Turret | 1 (AA Operator) | M61 Vulcan 20mm AA, FIM-92 Stinger SAM Lock-On Missiles |
+| **RH-64 Kestrel** | `ah64_apache` | Helicopter | 2 (Pilot + Chin Gunner) | 30mm Chin Autocannon, 70mm Unguided Rockets, ATGM-14 Spearhead Lock-On Missiles, 16 Flares |
+| **UH-60 Ironhawk** | `uh60_blackhawk` | Helicopter | 4 (Pilot, Co-Pilot, L/R Door Gunners) | 70mm Unguided Rockets, Dual 7.62mm Rotary Miniguns, 20 Flares |
+| **F-16S Talon** | `f16_falcon` | Plane / Jet | 1 (Pilot) | 20mm Rotary Autocannon, IR-9 Viper Lock-On AAM, 500lb GP Gravity Bombs, 24 Flares |
+| **A-10C Badger** | `a10_warthog` | Plane / CAS | 1 (Pilot) | 30mm Rotary Cannon, 70mm Unguided Rockets, ATGM-14 Spearhead, 500lb Bombs, 24 Flares |
+| **MBT-1A Bastion** | `m1a2_abrams` | Tank | 2 (Driver/Main Gunner + Commander MG) | 120mm Smoothbore Tank Cannon, .50 Cal Heavy MG, 8 Smoke/Flares |
+| **AA-163 Sentry Turret** | `m163_vulcan` | Static Turret | 1 (AA Operator) | 20mm Rotary Autocannon, SAM-92 Needle Lock-On Missiles |
 
 ---
 
@@ -68,3 +68,13 @@ Requires Java 21:
 ./gradlew build
 ```
 Output JAR: `build/libs/rotorandsteel-1.0.0.jar`
+
+---
+
+## License & Legal Notices
+
+- Released under the [MIT License](LICENSE). See [NOTICE](NOTICE) for copyright, asset licensing, and third-party dependency attributions.
+- **Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.**
+- All vehicle and weapon designations in this mod are fictionalized for gameplay purposes. Internal resource IDs are retained solely for world and data-pack compatibility.
+- This mod performs no telemetry, analytics, or external network requests. Local preferences are stored only in `config/rotorandsteel-client.json`.
+

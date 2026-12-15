@@ -1,6 +1,6 @@
 {
   "id": "vulcan_20mm",
-  "displayName": "M61 Vulcan 20mm",
+  "displayName": "20mm Rotary Autocannon",
   "type": "MACHINE_GUN",
   "damage": 7.5,
   "explosionPower": 0.0,

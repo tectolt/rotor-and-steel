@@ -3,7 +3,7 @@
   "id": "rotorandsteel",
   "version": "${version}",
   "name": "Rotor & Steel",
-  "description": "MCHeli-inspired tactical combined-arms vehicle mod for Minecraft 1.21.1 featuring helicopters, fixed-wing jets, main battle tanks, anti-air turrets, lock-on missiles, countermeasure flares, interactive hangar & crew UI, multi-theme cockpit HUD with radar, and custom JSON + Wavefront .obj resource pack support.",
+  "description": "Tactical combined-arms vehicle mod for Minecraft 1.21.1 featuring helicopters, fixed-wing jets, main battle tanks, anti-air turrets, lock-on missiles, countermeasure flares, interactive hangar & crew UI, multi-theme cockpit HUD with radar, and custom JSON + Wavefront .obj resource pack support.",
   "authors": [
     "Rotor & Steel Team"
   ],

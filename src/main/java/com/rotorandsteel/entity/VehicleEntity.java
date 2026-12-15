@@ -57,7 +57,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Core data-driven MCHeli-style vehicle entity supporting helicopters, fixed-wing aircraft,
+ * Core data-driven tactical vehicle entity supporting helicopters, fixed-wing aircraft,
  * tanks, and static anti-air turrets with multi-seat crew, weapons, target lock-on,
  * flares, fuel consumption, and wrench repair/pack-up.
  */
@@ -1193,7 +1193,7 @@ public class VehicleEntity extends Entity {
 
         VehicleDefinition def = getDefinition();
 
-        // Direct player punch breaks & drops the vehicle item cleanly (like boats/minecarts & MCHeli!)
+        // Direct player punch breaks & drops the vehicle item cleanly (like boats and minecarts)
         if (source.isDirect() && source.getDirectEntity() instanceof Player attacker) {
             boolean creative = attacker.getAbilities().instabuild;
             ItemStack held = attacker.getMainHandItem();

@@ -1,6 +1,6 @@
 {
   "id": "minigun_762",
-  "displayName": "M134 7.62mm Minigun",
+  "displayName": "7.62mm Rotary Minigun",
   "type": "MACHINE_GUN",
   "damage": 5.0,
   "explosionPower": 0.0,

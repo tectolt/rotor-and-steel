@@ -1,6 +1,6 @@
 {
   "id": "mk82_bomb",
-  "displayName": "Mk-82 500lb Bomb",
+  "displayName": "500lb GP Gravity Bomb",
   "type": "BOMB",
   "damage": 55.0,
   "explosionPower": 5.5,

@@ -5,7 +5,7 @@ import com.rotorandsteel.data.VehicleCategory;
 import com.rotorandsteel.data.VehicleDefinition;
 
 /**
- * Deterministic MCHeli-style vehicle physics simulation supporting:
+ * Deterministic tactical vehicle physics simulation supporting:
  *  - Helicopters (rotor spool, collective, cyclic pitch/roll thrust, hover stabilization, autorotation)
  *  - Fixed-wing Planes / Jets (throttle, aerodynamic lift, roll-to-turn banking, stall dynamics, taxiing)
  *  - Tanks (tracked driving, hull pivot steering, independent slewing turret & barrel)

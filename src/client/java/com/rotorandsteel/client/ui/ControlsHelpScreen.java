@@ -178,17 +178,17 @@ public class ControlsHelpScreen extends Screen {
             }
             case TURRET -> {
                 list.add(new ControlEntry("MOUSE", "360° High-Angle Tracking", "Slews turret rapidly from -15° up to +82° skyward"));
-                list.add(new ControlEntry("LMB / " + fire, "Fire Vulcan AA / Stinger SAM", "Shred aircraft with 20mm rotary cannon or SAMs"));
-                list.add(new ControlEntry(cycle, "Switch AA Weapon", "Toggle M61 Vulcan 20mm & FIM-92 Stinger SAM"));
+                list.add(new ControlEntry("LMB / " + fire, "Fire Autocannon / SAM", "Shred aircraft with 20mm rotary cannon or SAMs"));
+                list.add(new ControlEntry(cycle, "Switch AA Weapon", "Toggle 20mm Rotary Autocannon & SAM-92 Needle"));
                 list.add(new ControlEntry("LOCK-ON", "SAM Target Acquisition", "Keep crosshair on airborne/ground target until LOCKED"));
-                list.add(new ControlEntry(reload, "Manual Reload", "Top off ammunition drum or Stinger tubes early"));
+                list.add(new ControlEntry(reload, "Manual Reload", "Top off ammunition drum or SAM tubes early"));
                 list.add(new ControlEntry(console, "Avionics & Radar Console", "Adjust radar zoom (0.5x–1.5x) & HUD color theme"));
             }
             case WEAPONS -> {
                 list.add(new ControlEntry("LMB / " + fire, "Fire Active Weapon", "Hold for full-auto autocannons & rocket pods"));
                 list.add(new ControlEntry(cycle, "Cycle Seat Weapon", "Switch between Guns, Rockets, Missiles & Bombs"));
                 list.add(new ControlEntry(reload, "Manual Reload", "Reload magazine before it runs empty"));
-                list.add(new ControlEntry("LOCK-ON", "Homing Missiles (Hellfire/AIM-9)", "Keep enemy inside reticle until red << LOCKED >>"));
+                list.add(new ControlEntry("LOCK-ON", "Homing Missiles (ATGM/IR)", "Keep enemy inside reticle until red << LOCKED >>"));
                 list.add(new ControlEntry(flares, "Deploy Countermeasure Flares", "Lures incoming homing missiles off course!"));
                 list.add(new ControlEntry(hangar + " / " + theme, "Hangar Browser / HUD Theme", "Browse all packs/weapons or swap HUD color"));
                 list.add(new ControlEntry(console, "Crew & Avionics Console", "Direct click-to-equip weapons & seat switcher"));
@@ -211,7 +211,7 @@ public class ControlsHelpScreen extends Screen {
             case HELICOPTER -> "TIP: Hold SPACE until rotor RPM hits 100%, leave Auto-Hover [H] ON for easy hovering, and tap W to glide forward.";
             case PLANE -> "TIP: Hold SPACE for 100% throttle on flat ground, gently pull mouse UP above 45 kt, then press H to raise landing gear!";
             case TANK -> "TIP: Your turret turns independently of the tank hull—circle enemies with WASD while keeping your cannon aimed on target.";
-            case TURRET -> "TIP: Watch the top-right radar for incoming vehicles (yellow) or mobs (red), then lock on with Stinger SAMs [G].";
+            case TURRET -> "TIP: Watch the top-right radar for incoming vehicles (yellow) or mobs (red), then lock on with SAMs [G].";
             case WEAPONS -> "TIP: If the red MISSILE WARNING flashes on your HUD, hit X immediately to launch flares and break the missile's lock!";
             case MAINTENANCE -> "TIP: Always pack empty vehicles with Shift + Right-Click Wrench before logging off or moving base!";
         };

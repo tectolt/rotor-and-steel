@@ -1,6 +1,6 @@
 {
   "id": "m163_vulcan",
-  "displayName": "M163 Vulcan AA Turret",
+  "displayName": "AA-163 Sentry Turret",
   "category": "TURRET",
   "maxHealth": 240.0,
   "armor": 12.0,

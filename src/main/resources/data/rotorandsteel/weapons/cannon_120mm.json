@@ -1,6 +1,6 @@
 {
   "id": "cannon_120mm",
-  "displayName": "M256 120mm Tank Cannon",
+  "displayName": "120mm Smoothbore Tank Cannon",
   "type": "CANNON",
   "damage": 60.0,
   "explosionPower": 4.2,

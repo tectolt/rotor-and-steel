@@ -1,6 +1,6 @@
 {
   "id": "hydra_70",
-  "displayName": "Hydra-70 Rocket Pod",
+  "displayName": "70mm Unguided Rocket Pod",
   "type": "ROCKET",
   "damage": 20.0,
   "explosionPower": 2.6,

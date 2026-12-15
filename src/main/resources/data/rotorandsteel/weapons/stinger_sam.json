@@ -1,6 +1,6 @@
 {
   "id": "stinger_sam",
-  "displayName": "FIM-92 Stinger SAM",
+  "displayName": "SAM-92 Needle Missile",
   "type": "MISSILE",
   "damage": 38.0,
   "explosionPower": 3.2,

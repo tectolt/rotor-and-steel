@@ -1,6 +1,6 @@
 {
   "id": "sidewinder_aim9",
-  "displayName": "AIM-9X Sidewinder AAM",
+  "displayName": "IR-9 Viper AAM",
   "type": "MISSILE",
   "damage": 40.0,
   "explosionPower": 3.5,

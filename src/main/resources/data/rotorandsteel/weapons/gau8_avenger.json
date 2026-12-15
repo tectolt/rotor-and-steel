@@ -1,6 +1,6 @@
 {
   "id": "gau8_avenger",
-  "displayName": "GAU-8/A Avenger 30mm",
+  "displayName": "30mm Rotary Cannon",
   "type": "MACHINE_GUN",
   "damage": 12.0,
   "explosionPower": 1.4,

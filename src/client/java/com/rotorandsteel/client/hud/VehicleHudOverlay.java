@@ -483,7 +483,7 @@ public final class VehicleHudOverlay {
             }
             case TURRET -> {
                 drawHelperRow(g, font, x + 5, ry, "MOUSE", "Aim 360° Sky/Gnd", false, theme);
-                drawHelperRow(g, font, x + 5, ry + 12, shortKey(RotorAndSteelKeyBindings.KEY_CYCLE_WEAPON), "Vulcan / Stinger", false, theme);
+                drawHelperRow(g, font, x + 5, ry + 12, shortKey(RotorAndSteelKeyBindings.KEY_CYCLE_WEAPON), "20mm / SAM", false, theme);
                 drawHelperRow(g, font, x + 5, ry + 24, shortKey(RotorAndSteelKeyBindings.KEY_CREW_CONSOLE), "Radar & Avionics", false, theme);
             }
         }
