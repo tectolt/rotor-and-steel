@@ -31,25 +31,25 @@ public final class VehicleDataRegistry {
 
     public static final List<String> BUILTIN_WEAPON_IDS = List.of(
             "chain_gun_30mm",
-            "gau8_avenger",
-            "vulcan_20mm",
+            "rotary_30mm",
+            "rotary_20mm",
             "minigun_762",
             "heavy_mg_50cal",
-            "hydra_70",
-            "hellfire_agm114",
-            "sidewinder_aim9",
-            "stinger_sam",
+            "rocket_70mm",
+            "atgm14_spearhead",
+            "ir9_viper",
+            "sam92_needle",
             "mk82_bomb",
             "cannon_120mm"
     );
 
     public static final List<String> BUILTIN_VEHICLE_IDS = List.of(
-            "ah64_apache",
-            "uh60_blackhawk",
-            "f16_falcon",
-            "a10_warthog",
-            "m1a2_abrams",
-            "m163_vulcan"
+            "rh64_kestrel",
+            "uh60_ironhawk",
+            "f16s_talon",
+            "a10c_badger",
+            "mbt1a_bastion",
+            "aa163_sentry"
     );
 
     private static final Map<String, WeaponDefinition> WEAPONS = new LinkedHashMap<>();

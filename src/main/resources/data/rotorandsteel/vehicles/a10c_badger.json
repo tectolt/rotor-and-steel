@@ -1,5 +1,5 @@
 {
-  "id": "a10_warthog",
+  "id": "a10c_badger",
   "displayName": "A-10C Badger",
   "category": "PLANE",
   "maxHealth": 300.0,
@@ -24,7 +24,7 @@
   "radarRange": 150.0,
   "radarEnabled": true,
   "cameraDistance": 15.0,
-  "modelPreset": "warthog",
+  "modelPreset": "badger",
   "objModel": "",
   "primaryColor": 5528416,
   "secondaryColor": 3948612,
@@ -43,9 +43,9 @@
       "offsetY": 1.1,
       "offsetZ": 3.45,
       "weaponIds": [
-        "gau8_avenger",
-        "hydra_70",
-        "hellfire_agm114",
+        "rotary_30mm",
+        "rocket_70mm",
+        "atgm14_spearhead",
         "mk82_bomb"
       ],
       "turretBound": false,
@@ -55,9 +55,9 @@
     }
   ],
   "renderScale": 1.48,
-  "texture": "rotorandsteel:textures/vehicles/a10_livery.png",
+  "texture": "rotorandsteel:textures/vehicles/badger_livery.png",
   "objParts": {
-    "body": "rotorandsteel:models/vehicles/a10_body.obj",
+    "body": "rotorandsteel:models/vehicles/badger_body.obj",
     "mainRotor": "",
     "tailRotor": "",
     "turret": "",

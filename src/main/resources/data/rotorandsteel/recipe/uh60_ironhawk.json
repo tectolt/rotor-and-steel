@@ -3,15 +3,16 @@
   "pattern": [
     "III",
     "BGB",
-    "B B"
+    "BCB"
   ],
   "key": {
     "I": { "item": "minecraft:iron_ingot" },
     "B": { "item": "minecraft:iron_block" },
-    "G": { "item": "minecraft:tinted_glass" }
+    "G": { "item": "minecraft:glass" },
+    "C": { "item": "minecraft:chest" }
   },
   "result": {
-    "id": "rotorandsteel:ah64_apache",
+    "id": "rotorandsteel:uh60_ironhawk",
     "count": 1
   }
 }

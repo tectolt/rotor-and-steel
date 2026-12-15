@@ -20,27 +20,27 @@ class VehiclePhysicsEngineTest {
 
     @Test
     void helicopterSpoolsUpClimbsAndConsumesFuel() {
-        VehicleDefinition apache = VehicleDataRegistry.getVehicle("ah64_apache").orElseThrow();
+        VehicleDefinition kestrel = VehicleDataRegistry.getVehicle("rh64_kestrel").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();
-        s.fuel = apache.maxFuel();
+        s.fuel = kestrel.maxFuel();
         s.engineOn = true;
         s.hoverMode = true;
         s.onGround = false;
 
         VehicleControlInput climb = new VehicleControlInput(0, 0, 1.0f, 0, 0, 0, false);
         for (int t = 0; t < 60; t++) {
-            VehiclePhysicsEngine.step(apache, s, climb, true);
+            VehiclePhysicsEngine.step(kestrel, s, climb, true);
         }
 
         assertTrue(s.rotorSpeed > 0.95f, "Main rotor should spool up near 100%");
         assertTrue(s.vy > 0.05, "Helicopter should climb with full collective");
-        assertTrue(s.fuel < apache.maxFuel(), "Helicopter should burn fuel while running");
+        assertTrue(s.fuel < kestrel.maxFuel(), "Helicopter should burn fuel while running");
         assertFalse(s.stalling);
     }
 
     @Test
     void helicopterAutorotatesGentlyWhenOutOfFuel() {
-        VehicleDefinition apache = VehicleDataRegistry.getVehicle("ah64_apache").orElseThrow();
+        VehicleDefinition kestrel = VehicleDataRegistry.getVehicle("rh64_kestrel").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();
         s.fuel = 0.0f;
         s.engineOn = true;
@@ -48,7 +48,7 @@ class VehiclePhysicsEngineTest {
         s.onGround = false;
 
         for (int t = 0; t < 30; t++) {
-            VehiclePhysicsEngine.step(apache, s, VehicleControlInput.IDLE, true);
+            VehiclePhysicsEngine.step(kestrel, s, VehicleControlInput.IDLE, true);
         }
 
         assertTrue(s.rotorSpeed < 1.0f && s.rotorSpeed > 0.5f, "Rotor should slowly wind down during autorotation");
@@ -57,20 +57,20 @@ class VehiclePhysicsEngineTest {
 
     @Test
     void planeAcceleratesBanksAndDetectsStall() {
-        VehicleDefinition f16 = VehicleDataRegistry.getVehicle("f16_falcon").orElseThrow();
+        VehicleDefinition talon = VehicleDataRegistry.getVehicle("f16s_talon").orElseThrow();
 
         // 1. Stall detection when airborne and slow
         VehiclePhysicsState stallState = new VehiclePhysicsState();
-        stallState.fuel = f16.maxFuel();
+        stallState.fuel = talon.maxFuel();
         stallState.engineOn = true;
         stallState.onGround = false;
         stallState.vz = 0.15; // below stallSpeed (0.55)
-        VehiclePhysicsEngine.step(f16, stallState, VehicleControlInput.IDLE, true);
+        VehiclePhysicsEngine.step(talon, stallState, VehicleControlInput.IDLE, true);
         assertTrue(stallState.stalling, "Slow airborne plane should report stall warning");
 
         // 2. Full throttle builds airspeed and banks smoothly
         VehiclePhysicsState flyState = new VehiclePhysicsState();
-        flyState.fuel = f16.maxFuel();
+        flyState.fuel = talon.maxFuel();
         flyState.engineOn = true;
         flyState.onGround = false;
         flyState.throttle = 1.0f;
@@ -78,7 +78,7 @@ class VehiclePhysicsEngineTest {
 
         VehicleControlInput bankRight = new VehicleControlInput(0, 1.0f, 1.0f, 0, 0, -5.0f, false);
         for (int t = 0; t < 40; t++) {
-            VehiclePhysicsEngine.step(f16, flyState, bankRight, true);
+            VehiclePhysicsEngine.step(talon, flyState, bankRight, true);
         }
         assertFalse(flyState.stalling, "Fast jet should not stall");
         assertTrue(flyState.totalSpeed() > 1.2, "Jet should accelerate at full throttle");
@@ -88,9 +88,9 @@ class VehiclePhysicsEngineTest {
 
     @Test
     void planeAcceleratesFromStandstillOnRunwayAndTakesOff() {
-        VehicleDefinition f16 = VehicleDataRegistry.getVehicle("f16_falcon").orElseThrow();
+        VehicleDefinition talon = VehicleDataRegistry.getVehicle("f16s_talon").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();
-        s.fuel = f16.maxFuel();
+        s.fuel = talon.maxFuel();
         s.engineOn = true;
         s.onGround = true;
         s.landingGear = true;
@@ -98,7 +98,7 @@ class VehiclePhysicsEngineTest {
         // Pilot holds W / Space and pulls mouse gently up (-12 deg)
         VehicleControlInput takeoff = new VehicleControlInput(1.0f, 0.0f, 1.0f, 0.0f, 0.0f, -12.0f, false);
         for (int t = 0; t < 35; t++) {
-            VehiclePhysicsEngine.step(f16, s, takeoff, true);
+            VehiclePhysicsEngine.step(talon, s, takeoff, true);
             if (s.vy > 0.02) {
                 s.onGround = false;
             }
@@ -112,9 +112,9 @@ class VehiclePhysicsEngineTest {
 
     @Test
     void planeRemainsCompletelyStillWhenParkedOnGround() {
-        VehicleDefinition a10 = VehicleDataRegistry.getVehicle("a10_warthog").orElseThrow();
+        VehicleDefinition badger = VehicleDataRegistry.getVehicle("a10c_badger").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();
-        s.fuel = a10.maxFuel();
+        s.fuel = badger.maxFuel();
         s.engineOn = true;
         s.onGround = true;
         s.pitch = 6.0f;
@@ -122,7 +122,7 @@ class VehiclePhysicsEngineTest {
         s.vx = 0.005;
 
         for (int t = 0; t < 40; t++) {
-            VehiclePhysicsEngine.step(a10, s, VehicleControlInput.IDLE, false);
+            VehiclePhysicsEngine.step(badger, s, VehicleControlInput.IDLE, false);
         }
 
         assertFalse(s.stalling, "Parked plane must never report stall on ground");
@@ -135,15 +135,15 @@ class VehiclePhysicsEngineTest {
 
     @Test
     void tankDrivesAndSlewsTurretIndependently() {
-        VehicleDefinition abrams = VehicleDataRegistry.getVehicle("m1a2_abrams").orElseThrow();
+        VehicleDefinition bastion = VehicleDataRegistry.getVehicle("mbt1a_bastion").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();
-        s.fuel = abrams.maxFuel();
+        s.fuel = bastion.maxFuel();
         s.engineOn = true;
         s.onGround = true;
 
         VehicleControlInput driveAndAim = new VehicleControlInput(1.0f, 0.0f, 0.0f, 0.0f, 90.0f, -15.0f, false);
         for (int t = 0; t < 25; t++) {
-            VehiclePhysicsEngine.step(abrams, s, driveAndAim, true);
+            VehiclePhysicsEngine.step(bastion, s, driveAndAim, true);
         }
 
         assertTrue(s.horizontalSpeed() > 0.15, "Tank should drive forward");
@@ -154,15 +154,15 @@ class VehiclePhysicsEngineTest {
 
     @Test
     void staticTurretRemainsAnchoredWhileTrackingHighElevation() {
-        VehicleDefinition vulcan = VehicleDataRegistry.getVehicle("m163_vulcan").orElseThrow();
+        VehicleDefinition sentry = VehicleDataRegistry.getVehicle("aa163_sentry").orElseThrow();
         VehiclePhysicsState s = new VehiclePhysicsState();
-        s.fuel = vulcan.maxFuel();
+        s.fuel = sentry.maxFuel();
         s.engineOn = true;
         s.onGround = true;
 
         VehicleControlInput aimUp = new VehicleControlInput(1.0f, 1.0f, 1.0f, 0, 140.0f, -70.0f, true);
         for (int t = 0; t < 20; t++) {
-            VehiclePhysicsEngine.step(vulcan, s, aimUp, true);
+            VehiclePhysicsEngine.step(sentry, s, aimUp, true);
         }
 
         assertEquals(0.0, s.vx, 1e-6);

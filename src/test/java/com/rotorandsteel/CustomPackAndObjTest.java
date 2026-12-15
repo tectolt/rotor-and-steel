@@ -162,7 +162,7 @@ class CustomPackAndObjTest {
         Path soundsDir = Path.of("src/main/resources/assets/rotorandsteel/sounds");
         String[] expectedOggs = {
                 "engine_heli_rotor.ogg", "engine_jet_turbine.ogg", "engine_tank_diesel.ogg",
-                "weapon_gau8_brrrt.ogg", "weapon_vulcan_20mm.ogg", "weapon_chaingun_30mm.ogg",
+                "weapon_rotary_30mm.ogg", "weapon_rotary_20mm.ogg", "weapon_chaingun_30mm.ogg",
                 "weapon_minigun_762.ogg", "weapon_heavy_mg_50cal.ogg", "weapon_cannon_120mm.ogg",
                 "weapon_rocket_launch.ogg", "weapon_missile_launch.ogg", "weapon_bomb_release.ogg",
                 "weapon_flare_pop.ogg", "ui_lock_tone.ogg"

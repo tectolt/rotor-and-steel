@@ -155,7 +155,7 @@ public class VehicleEntity extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(DATA_VEHICLE_ID, "ah64_apache");
+        builder.define(DATA_VEHICLE_ID, "rh64_kestrel");
         builder.define(DATA_HEALTH, 200.0f);
         builder.define(DATA_FUEL, 1000.0f);
         builder.define(DATA_THROTTLE, 0.0f);

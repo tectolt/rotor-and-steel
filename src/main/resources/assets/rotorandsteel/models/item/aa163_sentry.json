@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rotorandsteel:item/ah64_apache"
+    "layer0": "rotorandsteel:item/aa163_sentry"
   }
 }

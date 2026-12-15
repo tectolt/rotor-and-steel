@@ -26,16 +26,16 @@
       }
     ]
   },
-  "weapon.gau8_brrrt": {
-    "subtitle": "subtitles.rotorandsteel.weapon.gau8_brrrt",
+  "weapon.rotary_30mm": {
+    "subtitle": "subtitles.rotorandsteel.weapon.rotary_30mm",
     "sounds": [
-      "rotorandsteel:weapon_gau8_brrrt"
+      "rotorandsteel:weapon_rotary_30mm"
     ]
   },
-  "weapon.vulcan_20mm": {
-    "subtitle": "subtitles.rotorandsteel.weapon.vulcan_20mm",
+  "weapon.rotary_20mm": {
+    "subtitle": "subtitles.rotorandsteel.weapon.rotary_20mm",
     "sounds": [
-      "rotorandsteel:weapon_vulcan_20mm"
+      "rotorandsteel:weapon_rotary_20mm"
     ]
   },
   "weapon.chaingun_30mm": {

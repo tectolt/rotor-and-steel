@@ -1,5 +1,5 @@
 {
-  "id": "gau8_avenger",
+  "id": "rotary_30mm",
   "displayName": "30mm Rotary Cannon",
   "type": "MACHINE_GUN",
   "damage": 12.0,
@@ -24,5 +24,5 @@
   "muzzleOffsetY": 0.6,
   "muzzleOffsetZ": 4.8,
   "tracerColor": 16744448,
-  "soundId": "rotorandsteel:weapon.gau8_brrrt"
+  "soundId": "rotorandsteel:weapon.rotary_30mm"
 }

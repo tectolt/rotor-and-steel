@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rotorandsteel:item/m1a2_abrams"
+    "layer0": "rotorandsteel:item/mbt1a_bastion"
   }
 }

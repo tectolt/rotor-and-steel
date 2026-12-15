@@ -1,18 +1,18 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "III",
+    " B ",
     "BGB",
-    "BCB"
+    "RFR"
   ],
   "key": {
-    "I": { "item": "minecraft:iron_ingot" },
     "B": { "item": "minecraft:iron_block" },
     "G": { "item": "minecraft:glass" },
-    "C": { "item": "minecraft:chest" }
+    "R": { "item": "minecraft:redstone_block" },
+    "F": { "item": "minecraft:fire_charge" }
   },
   "result": {
-    "id": "rotorandsteel:uh60_blackhawk",
+    "id": "rotorandsteel:f16s_talon",
     "count": 1
   }
 }

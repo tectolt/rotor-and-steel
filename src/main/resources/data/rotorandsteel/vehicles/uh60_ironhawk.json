@@ -1,5 +1,5 @@
 {
-  "id": "uh60_blackhawk",
+  "id": "uh60_ironhawk",
   "displayName": "UH-60 Ironhawk",
   "category": "HELICOPTER",
   "maxHealth": 260.0,
@@ -24,7 +24,7 @@
   "radarRange": 120.0,
   "radarEnabled": true,
   "cameraDistance": 14.0,
-  "modelPreset": "blackhawk",
+  "modelPreset": "ironhawk",
   "objModel": "",
   "primaryColor": 3488306,
   "secondaryColor": 2435877,
@@ -43,7 +43,7 @@
       "offsetY": 0.72,
       "offsetZ": 2.4,
       "weaponIds": [
-        "hydra_70"
+        "rocket_70mm"
       ],
       "turretBound": false,
       "minPitch": -30.0,
@@ -92,11 +92,11 @@
     }
   ],
   "renderScale": 1.45,
-  "texture": "rotorandsteel:textures/vehicles/blackhawk_livery.png",
+  "texture": "rotorandsteel:textures/vehicles/ironhawk_livery.png",
   "objParts": {
-    "body": "rotorandsteel:models/vehicles/blackhawk_body.obj",
-    "mainRotor": "rotorandsteel:models/vehicles/blackhawk_main_rotor.obj",
-    "tailRotor": "rotorandsteel:models/vehicles/blackhawk_tail_rotor.obj",
+    "body": "rotorandsteel:models/vehicles/ironhawk_body.obj",
+    "mainRotor": "rotorandsteel:models/vehicles/ironhawk_main_rotor.obj",
+    "tailRotor": "rotorandsteel:models/vehicles/ironhawk_tail_rotor.obj",
     "turret": "",
     "barrel": "",
     "scale": 1.0,

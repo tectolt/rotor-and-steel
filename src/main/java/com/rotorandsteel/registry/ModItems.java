@@ -27,23 +27,23 @@ public final class ModItems {
     public static final Item FUEL_CAN = register("fuel_can", new FuelCanItem(new Item.Properties().durability(4)));
     public static final Item AMMO_BOX = register("ammo_box", new AmmoBoxItem(new Item.Properties().stacksTo(16)));
 
-    public static final Item AH64_APACHE = register("ah64_apache", new VehicleSpawnItem("ah64_apache", new Item.Properties().stacksTo(1)));
-    public static final Item UH60_BLACKHAWK = register("uh60_blackhawk", new VehicleSpawnItem("uh60_blackhawk", new Item.Properties().stacksTo(1)));
-    public static final Item F16_FALCON = register("f16_falcon", new VehicleSpawnItem("f16_falcon", new Item.Properties().stacksTo(1)));
-    public static final Item A10_WARTHOG = register("a10_warthog", new VehicleSpawnItem("a10_warthog", new Item.Properties().stacksTo(1)));
-    public static final Item M1A2_ABRAMS = register("m1a2_abrams", new VehicleSpawnItem("m1a2_abrams", new Item.Properties().stacksTo(1)));
-    public static final Item M163_VULCAN = register("m163_vulcan", new VehicleSpawnItem("m163_vulcan", new Item.Properties().stacksTo(1)));
-    public static final Item CUSTOM_VEHICLE = register("custom_vehicle", new VehicleSpawnItem("ah64_apache", new Item.Properties().stacksTo(1)));
+    public static final Item RH64_KESTREL = register("rh64_kestrel", new VehicleSpawnItem("rh64_kestrel", new Item.Properties().stacksTo(1)));
+    public static final Item UH60_IRONHAWK = register("uh60_ironhawk", new VehicleSpawnItem("uh60_ironhawk", new Item.Properties().stacksTo(1)));
+    public static final Item F16S_TALON = register("f16s_talon", new VehicleSpawnItem("f16s_talon", new Item.Properties().stacksTo(1)));
+    public static final Item A10C_BADGER = register("a10c_badger", new VehicleSpawnItem("a10c_badger", new Item.Properties().stacksTo(1)));
+    public static final Item MBT1A_BASTION = register("mbt1a_bastion", new VehicleSpawnItem("mbt1a_bastion", new Item.Properties().stacksTo(1)));
+    public static final Item AA163_SENTRY = register("aa163_sentry", new VehicleSpawnItem("aa163_sentry", new Item.Properties().stacksTo(1)));
+    public static final Item CUSTOM_VEHICLE = register("custom_vehicle", new VehicleSpawnItem("rh64_kestrel", new Item.Properties().stacksTo(1)));
 
     private static final Map<String, Item> BUILTIN_SPAWN_ITEMS = new LinkedHashMap<>();
 
     static {
-        BUILTIN_SPAWN_ITEMS.put("ah64_apache", AH64_APACHE);
-        BUILTIN_SPAWN_ITEMS.put("uh60_blackhawk", UH60_BLACKHAWK);
-        BUILTIN_SPAWN_ITEMS.put("f16_falcon", F16_FALCON);
-        BUILTIN_SPAWN_ITEMS.put("a10_warthog", A10_WARTHOG);
-        BUILTIN_SPAWN_ITEMS.put("m1a2_abrams", M1A2_ABRAMS);
-        BUILTIN_SPAWN_ITEMS.put("m163_vulcan", M163_VULCAN);
+        BUILTIN_SPAWN_ITEMS.put("rh64_kestrel", RH64_KESTREL);
+        BUILTIN_SPAWN_ITEMS.put("uh60_ironhawk", UH60_IRONHAWK);
+        BUILTIN_SPAWN_ITEMS.put("f16s_talon", F16S_TALON);
+        BUILTIN_SPAWN_ITEMS.put("a10c_badger", A10C_BADGER);
+        BUILTIN_SPAWN_ITEMS.put("mbt1a_bastion", MBT1A_BASTION);
+        BUILTIN_SPAWN_ITEMS.put("aa163_sentry", AA163_SENTRY);
     }
 
     public static final CreativeModeTab ROTORANDSTEEL_TAB = Registry.register(
@@ -51,18 +51,18 @@ public final class ModItems {
             RotorAndSteelMod.id("rotorandsteel_tab"),
             FabricItemGroup.builder()
                     .title(Component.translatable("itemGroup.rotorandsteel.main"))
-                    .icon(() -> new ItemStack(AH64_APACHE))
+                    .icon(() -> new ItemStack(RH64_KESTREL))
                     .displayItems((params, output) -> {
                         output.accept(HANGAR_TABLET);
                         output.accept(WRENCH);
                         output.accept(FUEL_CAN);
                         output.accept(AMMO_BOX);
-                        output.accept(AH64_APACHE);
-                        output.accept(UH60_BLACKHAWK);
-                        output.accept(F16_FALCON);
-                        output.accept(A10_WARTHOG);
-                        output.accept(M1A2_ABRAMS);
-                        output.accept(M163_VULCAN);
+                        output.accept(RH64_KESTREL);
+                        output.accept(UH60_IRONHAWK);
+                        output.accept(F16S_TALON);
+                        output.accept(A10C_BADGER);
+                        output.accept(MBT1A_BASTION);
+                        output.accept(AA163_SENTRY);
                         // Also include any custom datapack vehicles automatically!
                         for (VehicleDefinition def : VehicleDataRegistry.allVehicles()) {
                             if (!BUILTIN_SPAWN_ITEMS.containsKey(def.id())) {

@@ -1,5 +1,5 @@
 {
-  "id": "m163_vulcan",
+  "id": "aa163_sentry",
   "displayName": "AA-163 Sentry Turret",
   "category": "TURRET",
   "maxHealth": 240.0,
@@ -24,7 +24,7 @@
   "radarRange": 160.0,
   "radarEnabled": true,
   "cameraDistance": 9.0,
-  "modelPreset": "vulcan_aa",
+  "modelPreset": "sentry_aa",
   "objModel": "",
   "primaryColor": 5003083,
   "secondaryColor": 3423285,
@@ -43,8 +43,8 @@
       "offsetY": 1.24,
       "offsetZ": -0.35,
       "weaponIds": [
-        "vulcan_20mm",
-        "stinger_sam"
+        "rotary_20mm",
+        "sam92_needle"
       ],
       "turretBound": true,
       "minPitch": -15.0,
@@ -53,13 +53,13 @@
     }
   ],
   "renderScale": 1.25,
-  "texture": "rotorandsteel:textures/vehicles/vulcan_livery.png",
+  "texture": "rotorandsteel:textures/vehicles/sentry_livery.png",
   "objParts": {
-    "body": "rotorandsteel:models/vehicles/vulcan_base.obj",
+    "body": "rotorandsteel:models/vehicles/sentry_base.obj",
     "mainRotor": "",
     "tailRotor": "",
-    "turret": "rotorandsteel:models/vehicles/vulcan_turret.obj",
-    "barrel": "rotorandsteel:models/vehicles/vulcan_barrel.obj",
+    "turret": "rotorandsteel:models/vehicles/sentry_turret.obj",
+    "barrel": "rotorandsteel:models/vehicles/sentry_barrel.obj",
     "scale": 1.0,
     "offsetY": 0.0,
     "turretPivotY": 0.84,

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rotorandsteel:item/a10_warthog"
+    "layer0": "rotorandsteel:item/f16s_talon"
   }
 }

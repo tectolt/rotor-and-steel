@@ -23,12 +23,12 @@ class VehicleDataRegistryTest {
         assertEquals(6, VehicleDataRegistry.allVehicles().size());
         assertEquals(11, VehicleDataRegistry.allWeapons().size());
 
-        assertTrue(VehicleDataRegistry.getVehicle("ah64_apache").isPresent());
-        assertTrue(VehicleDataRegistry.getVehicle("uh60_blackhawk").isPresent());
-        assertTrue(VehicleDataRegistry.getVehicle("f16_falcon").isPresent());
-        assertTrue(VehicleDataRegistry.getVehicle("a10_warthog").isPresent());
-        assertTrue(VehicleDataRegistry.getVehicle("m1a2_abrams").isPresent());
-        assertTrue(VehicleDataRegistry.getVehicle("m163_vulcan").isPresent());
+        assertTrue(VehicleDataRegistry.getVehicle("rh64_kestrel").isPresent());
+        assertTrue(VehicleDataRegistry.getVehicle("uh60_ironhawk").isPresent());
+        assertTrue(VehicleDataRegistry.getVehicle("f16s_talon").isPresent());
+        assertTrue(VehicleDataRegistry.getVehicle("a10c_badger").isPresent());
+        assertTrue(VehicleDataRegistry.getVehicle("mbt1a_bastion").isPresent());
+        assertTrue(VehicleDataRegistry.getVehicle("aa163_sentry").isPresent());
     }
 
     @Test
@@ -66,10 +66,10 @@ class VehicleDataRegistryTest {
         assertEquals(6, VehicleDataRegistry.allVehicles().size());
         assertEquals(11, VehicleDataRegistry.allWeapons().size());
 
-        WeaponDefinition hellfire = VehicleDataRegistry.getWeapon("hellfire_agm114").orElseThrow();
-        assertTrue(hellfire.requiresLockOn());
-        assertTrue(hellfire.explosionPower() > 0);
-        assertTrue(hellfire.breakBlocks());
+        WeaponDefinition spearhead = VehicleDataRegistry.getWeapon("atgm14_spearhead").orElseThrow();
+        assertTrue(spearhead.requiresLockOn());
+        assertTrue(spearhead.explosionPower() > 0);
+        assertTrue(spearhead.breakBlocks());
     }
 
     @Test

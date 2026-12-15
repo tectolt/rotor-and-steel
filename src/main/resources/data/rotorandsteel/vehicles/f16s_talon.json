@@ -1,5 +1,5 @@
 {
-  "id": "f16_falcon",
+  "id": "f16s_talon",
   "displayName": "F-16S Talon",
   "category": "PLANE",
   "maxHealth": 180.0,
@@ -24,7 +24,7 @@
   "radarRange": 180.0,
   "radarEnabled": true,
   "cameraDistance": 14.5,
-  "modelPreset": "falcon",
+  "modelPreset": "talon",
   "objModel": "",
   "primaryColor": 7174784,
   "secondaryColor": 4805975,
@@ -43,8 +43,8 @@
       "offsetY": 1.06,
       "offsetZ": 3.05,
       "weaponIds": [
-        "vulcan_20mm",
-        "sidewinder_aim9",
+        "rotary_20mm",
+        "ir9_viper",
         "mk82_bomb"
       ],
       "turretBound": false,
@@ -54,9 +54,9 @@
     }
   ],
   "renderScale": 1.48,
-  "texture": "rotorandsteel:textures/vehicles/f16_livery.png",
+  "texture": "rotorandsteel:textures/vehicles/talon_livery.png",
   "objParts": {
-    "body": "rotorandsteel:models/vehicles/f16_body.obj",
+    "body": "rotorandsteel:models/vehicles/talon_body.obj",
     "mainRotor": "",
     "tailRotor": "",
     "turret": "",

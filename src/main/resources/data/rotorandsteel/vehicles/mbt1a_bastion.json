@@ -1,5 +1,5 @@
 {
-  "id": "m1a2_abrams",
+  "id": "mbt1a_bastion",
   "displayName": "MBT-1A Bastion",
   "category": "TANK",
   "maxHealth": 420.0,
@@ -24,7 +24,7 @@
   "radarRange": 90.0,
   "radarEnabled": true,
   "cameraDistance": 11.5,
-  "modelPreset": "abrams",
+  "modelPreset": "bastion",
   "objModel": "",
   "primaryColor": 11509114,
   "secondaryColor": 8286796,
@@ -67,13 +67,13 @@
     }
   ],
   "renderScale": 1.35,
-  "texture": "rotorandsteel:textures/vehicles/abrams_livery.png",
+  "texture": "rotorandsteel:textures/vehicles/bastion_livery.png",
   "objParts": {
-    "body": "rotorandsteel:models/vehicles/abrams_hull.obj",
+    "body": "rotorandsteel:models/vehicles/bastion_hull.obj",
     "mainRotor": "",
     "tailRotor": "",
-    "turret": "rotorandsteel:models/vehicles/abrams_turret.obj",
-    "barrel": "rotorandsteel:models/vehicles/abrams_barrel.obj",
+    "turret": "rotorandsteel:models/vehicles/bastion_turret.obj",
+    "barrel": "rotorandsteel:models/vehicles/bastion_barrel.obj",
     "scale": 1.0,
     "offsetY": 0.0,
     "turretPivotY": 1.42,

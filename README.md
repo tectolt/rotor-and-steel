@@ -8,12 +8,12 @@
 
 | Vehicle | ID | Category | Seats | Armament |
 |---|---|---|---|---|
-| **RH-64 Kestrel** | `ah64_apache` | Helicopter | 2 (Pilot + Chin Gunner) | 30mm Chin Autocannon, 70mm Unguided Rockets, ATGM-14 Spearhead Lock-On Missiles, 16 Flares |
-| **UH-60 Ironhawk** | `uh60_blackhawk` | Helicopter | 4 (Pilot, Co-Pilot, L/R Door Gunners) | 70mm Unguided Rockets, Dual 7.62mm Rotary Miniguns, 20 Flares |
-| **F-16S Talon** | `f16_falcon` | Plane / Jet | 1 (Pilot) | 20mm Rotary Autocannon, IR-9 Viper Lock-On AAM, 500lb GP Gravity Bombs, 24 Flares |
-| **A-10C Badger** | `a10_warthog` | Plane / CAS | 1 (Pilot) | 30mm Rotary Cannon, 70mm Unguided Rockets, ATGM-14 Spearhead, 500lb Bombs, 24 Flares |
-| **MBT-1A Bastion** | `m1a2_abrams` | Tank | 2 (Driver/Main Gunner + Commander MG) | 120mm Smoothbore Tank Cannon, .50 Cal Heavy MG, 8 Smoke/Flares |
-| **AA-163 Sentry Turret** | `m163_vulcan` | Static Turret | 1 (AA Operator) | 20mm Rotary Autocannon, SAM-92 Needle Lock-On Missiles |
+| **RH-64 Kestrel** | `rh64_kestrel` | Helicopter | 2 (Pilot + Chin Gunner) | 30mm Chin Autocannon, 70mm Unguided Rockets, ATGM-14 Spearhead Lock-On Missiles, 16 Flares |
+| **UH-60 Ironhawk** | `uh60_ironhawk` | Helicopter | 4 (Pilot, Co-Pilot, L/R Door Gunners) | 70mm Unguided Rockets, Dual 7.62mm Rotary Miniguns, 20 Flares |
+| **F-16S Talon** | `f16s_talon` | Plane / Jet | 1 (Pilot) | 20mm Rotary Autocannon, IR-9 Viper Lock-On AAM, 500lb GP Gravity Bombs, 24 Flares |
+| **A-10C Badger** | `a10c_badger` | Plane / CAS | 1 (Pilot) | 30mm Rotary Cannon, 70mm Unguided Rockets, ATGM-14 Spearhead, 500lb Bombs, 24 Flares |
+| **MBT-1A Bastion** | `mbt1a_bastion` | Tank | 2 (Driver/Main Gunner + Commander MG) | 120mm Smoothbore Tank Cannon, .50 Cal Heavy MG, 8 Smoke/Flares |
+| **AA-163 Sentry Turret** | `aa163_sentry` | Static Turret | 1 (AA Operator) | 20mm Rotary Autocannon, SAM-92 Needle Lock-On Missiles |
 
 ---
 
@@ -75,6 +75,6 @@ Output JAR: `build/libs/rotorandsteel-1.0.0.jar`
 
 - Released under the [MIT License](LICENSE). See [NOTICE](NOTICE) for copyright, asset licensing, and third-party dependency attributions.
 - **Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.**
-- All vehicle and weapon designations in this mod are fictionalized for gameplay purposes. Internal resource IDs are retained solely for world and data-pack compatibility.
+- All vehicle and weapon names, IDs, and asset filenames in this mod are fictionalized for gameplay purposes.
 - This mod performs no telemetry, analytics, or external network requests. Local preferences are stored only in `config/rotorandsteel-client.json`.
 

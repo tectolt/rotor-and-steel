@@ -19,17 +19,17 @@ class WeaponAndHomingTest {
 
     @Test
     void weaponSlotConsumesAmmoReloadsAndResupplies() {
-        WeaponDefinition stinger = VehicleDataRegistry.getWeapon("stinger_sam").orElseThrow();
-        WeaponSlotState slot = new WeaponSlotState(stinger);
-        assertEquals(stinger.magazineSize(), slot.getAmmo());
+        WeaponDefinition needle = VehicleDataRegistry.getWeapon("sam92_needle").orElseThrow();
+        WeaponSlotState slot = new WeaponSlotState(needle);
+        assertEquals(needle.magazineSize(), slot.getAmmo());
 
         // Drain full magazine
-        for (int i = 0; i < stinger.magazineSize(); i++) {
+        for (int i = 0; i < needle.magazineSize(); i++) {
             assertTrue(slot.canFire());
-            assertTrue(slot.consumeShot(stinger));
+            assertTrue(slot.consumeShot(needle));
             // Wait out fire interval
-            for (int t = 0; t < stinger.fireIntervalTicks(); t++) {
-                if (!slot.isReloading()) slot.tick(stinger);
+            for (int t = 0; t < needle.fireIntervalTicks(); t++) {
+                if (!slot.isReloading()) slot.tick(needle);
             }
         }
 
@@ -38,11 +38,11 @@ class WeaponAndHomingTest {
         assertFalse(slot.canFire());
 
         // Tick through reload
-        for (int t = 0; t < stinger.reloadTicks(); t++) {
-            slot.tick(stinger);
+        for (int t = 0; t < needle.reloadTicks(); t++) {
+            slot.tick(needle);
         }
         assertFalse(slot.isReloading());
-        assertEquals(stinger.magazineSize(), slot.getAmmo());
+        assertEquals(needle.magazineSize(), slot.getAmmo());
         assertTrue(slot.canFire());
     }
 

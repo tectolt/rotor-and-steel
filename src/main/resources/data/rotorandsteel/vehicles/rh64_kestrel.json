@@ -1,5 +1,5 @@
 {
-  "id": "ah64_apache",
+  "id": "rh64_kestrel",
   "displayName": "RH-64 Kestrel",
   "category": "HELICOPTER",
   "maxHealth": 220.0,
@@ -24,7 +24,7 @@
   "radarRange": 140.0,
   "radarEnabled": true,
   "cameraDistance": 13.0,
-  "modelPreset": "apache",
+  "modelPreset": "kestrel",
   "objModel": "",
   "primaryColor": 4214068,
   "secondaryColor": 2962472,
@@ -43,8 +43,8 @@
       "offsetY": 1.12,
       "offsetZ": 1.15,
       "weaponIds": [
-        "hydra_70",
-        "hellfire_agm114",
+        "rocket_70mm",
+        "atgm14_spearhead",
         "chain_gun_30mm"
       ],
       "turretBound": false,
@@ -60,7 +60,7 @@
       "offsetZ": 3.18,
       "weaponIds": [
         "chain_gun_30mm",
-        "hellfire_agm114"
+        "atgm14_spearhead"
       ],
       "turretBound": true,
       "minPitch": -55.0,
@@ -69,13 +69,13 @@
     }
   ],
   "renderScale": 1.42,
-  "texture": "rotorandsteel:textures/vehicles/apache_livery.png",
+  "texture": "rotorandsteel:textures/vehicles/kestrel_livery.png",
   "objParts": {
-    "body": "rotorandsteel:models/vehicles/apache_body.obj",
-    "mainRotor": "rotorandsteel:models/vehicles/apache_main_rotor.obj",
-    "tailRotor": "rotorandsteel:models/vehicles/apache_tail_rotor.obj",
-    "turret": "rotorandsteel:models/vehicles/apache_turret.obj",
-    "barrel": "rotorandsteel:models/vehicles/apache_barrel.obj",
+    "body": "rotorandsteel:models/vehicles/kestrel_body.obj",
+    "mainRotor": "rotorandsteel:models/vehicles/kestrel_main_rotor.obj",
+    "tailRotor": "rotorandsteel:models/vehicles/kestrel_tail_rotor.obj",
+    "turret": "rotorandsteel:models/vehicles/kestrel_turret.obj",
+    "barrel": "rotorandsteel:models/vehicles/kestrel_barrel.obj",
     "scale": 1.0,
     "offsetY": 0.0,
     "rotorPivotY": 2.52,

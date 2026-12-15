@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rotorandsteel:item/uh60_blackhawk"
+    "layer0": "rotorandsteel:item/rh64_kestrel"
   }
 }

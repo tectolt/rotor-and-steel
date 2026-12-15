@@ -255,7 +255,7 @@ public class VehicleEntityRenderer extends EntityRenderer<VehicleEntity> {
         if (hasAfterburner) {
             float flicker = 0.88f + 0.22f * (float) Math.sin(System.currentTimeMillis() * 0.045);
             float flameLen = (0.85f + entity.getThrottle() * 3.10f) * flicker;
-            if ("warthog".equalsIgnoreCase(def.modelPreset())) {
+            if ("badger".equalsIgnoreCase(def.modelPreset())) {
                 // Twin high-mounted A-10 TF34 jet plumes
                 for (int side : new int[]{-1, 1}) {
                     VehicleMeshHelper.drawCylinderZ(ps, glow, side * 1.28f, 1.94f, -3.15f - flameLen * 0.7f, -3.12f,
@@ -271,11 +271,11 @@ public class VehicleEntityRenderer extends EntityRenderer<VehicleEntity> {
             }
         }
         if (hasFixedMuzzle) {
-            if ("warthog".equalsIgnoreCase(def.modelPreset())) {
+            if ("badger".equalsIgnoreCase(def.modelPreset())) {
                 renderMuzzleFlash(ps, glow, 0.0f, 0.66f, 6.25f, 0.80f);
-            } else if ("falcon".equalsIgnoreCase(def.modelPreset())) {
+            } else if ("talon".equalsIgnoreCase(def.modelPreset())) {
                 renderMuzzleFlash(ps, glow, -0.78f, 1.24f, 2.55f, 0.55f);
-            } else if ("apache".equalsIgnoreCase(def.modelPreset())) {
+            } else if ("kestrel".equalsIgnoreCase(def.modelPreset())) {
                 renderMuzzleFlash(ps, glow, 0.0f, 0.48f, 3.85f, 0.55f);
             } else {
                 renderMuzzleFlash(ps, glow, 1.35f, 1.15f, 1.25f, 0.40f);

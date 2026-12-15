@@ -22,9 +22,8 @@ mapping files are redistributed in this repository or its release artifacts.
 
 3. Trademarks & Fictional Designations
 --------------------------------------
-All user-facing vehicle and weapon designations in Rotor & Steel are fictional
-for gameplay purposes. Internal resource identifiers (e.g. `ah64_apache`) are
-retained strictly for world save and custom data-pack backwards compatibility.
+All vehicle and weapon names, IDs, and asset filenames in Rotor & Steel are
+fictional for gameplay purposes.
 
 4. Third-Party Dependencies
 ---------------------------

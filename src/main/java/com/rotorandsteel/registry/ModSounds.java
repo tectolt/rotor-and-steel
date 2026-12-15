@@ -18,8 +18,8 @@ public final class ModSounds {
     public static final SoundEvent ENGINE_TANK_DIESEL = register("engine.tank_diesel");
 
     // Authentic weapon firing & ordnance effects
-    public static final SoundEvent WEAPON_GAU8_BRRRT = register("weapon.gau8_brrrt");
-    public static final SoundEvent WEAPON_VULCAN_20MM = register("weapon.vulcan_20mm");
+    public static final SoundEvent WEAPON_ROTARY_30MM = register("weapon.rotary_30mm");
+    public static final SoundEvent WEAPON_ROTARY_20MM = register("weapon.rotary_20mm");
     public static final SoundEvent WEAPON_CHAINGUN_30MM = register("weapon.chaingun_30mm");
     public static final SoundEvent WEAPON_MINIGUN_762 = register("weapon.minigun_762");
     public static final SoundEvent WEAPON_HEAVY_MG_50CAL = register("weapon.heavy_mg_50cal");
